@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotaccent" format="2">
+  <advance width="194"/>
+  <unicode hex="02D9"/>
+  <anchor x="97.0" y="684.6" name="top"/>
+  <outline>
+    <component base="dotaccentcomb" xOffset="97" yOffset="-140"/>
+  </outline>
+</glyph>

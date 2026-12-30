@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="racute" format="2">
+  <advance width="397"/>
+  <unicode hex="0155"/>
+  <anchor x="64.66" y="0" name="bottom"/>
+  <anchor x="307.34" y="700.0" name="top"/>
+  <outline>
+    <component base="r"/>
+    <component base="acutecomb" xOffset="163.31" yOffset="-198.0"/>
+  </outline>
+</glyph>

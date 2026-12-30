@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="questiondown" format="2">
+  <advance width="474"/>
+  <unicode hex="00BF"/>
+  <outline>
+    <contour>
+      <point x="280.71" y="344.6" type="line"/>
+      <point x="235.31" y="344.6" type="line"/>
+      <point x="226.15" y="301.5" type="line"/>
+      <point x="192.22" y="141.9"/>
+      <point x="13.12" y="149.9"/>
+      <point x="-20.42" y="-7.9" type="curve"/>
+      <point x="-41.36" y="-106.44"/>
+      <point x="26.65" y="-202.0"/>
+      <point x="141.22" y="-202" type="curve"/>
+      <point x="270.41" y="-202.0"/>
+      <point x="357.37" y="-120.88"/>
+      <point x="379.87" y="-15" type="curve"/>
+      <point x="331.77" y="-15" type="line"/>
+      <point x="313.71" y="-99.96"/>
+      <point x="246.95" y="-159.2"/>
+      <point x="150.22" y="-159.2" type="curve"/>
+      <point x="60.79" y="-159.2"/>
+      <point x="8.87" y="-84.62"/>
+      <point x="25.52" y="-6.3" type="curve"/>
+      <point x="52.09" y="118.7"/>
+      <point x="234.52" y="127.3"/>
+      <point x="269.95" y="294" type="curve"/>
+    </contour>
+    <contour>
+      <point x="295.91" y="522" type="curve"/>
+      <point x="264.98" y="522.0"/>
+      <point x="258.57" y="516.64"/>
+      <point x="252.0" y="485.7" type="curve"/>
+      <point x="246.5" y="459.84"/>
+      <point x="254.62" y="449.4"/>
+      <point x="280.48" y="449.4" type="curve"/>
+      <point x="311.42" y="449.4"/>
+      <point x="317.92" y="454.76"/>
+      <point x="324.5" y="485.7" type="curve"/>
+      <point x="330.0" y="511.56"/>
+      <point x="321.78" y="522.0"/>
+    </contour>
+  </outline>
+</glyph>

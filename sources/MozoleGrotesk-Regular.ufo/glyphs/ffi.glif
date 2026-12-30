@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ffi" format="2">
+  <advance width="729.0"/>
+  <unicode hex="FB03"/>
+  <anchor x="246.0" y="0.0" name="caret_1"/>
+  <anchor x="517.0" y="0.0" name="caret_2"/>
+  <outline>
+    <contour>
+      <point x="160.0" y="446.0" type="line"/>
+      <point x="324.0" y="446.0" type="line"/>
+      <point x="324.0" y="512.0" type="line"/>
+      <point x="160.0" y="512.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="406.0" y="446.0" type="line"/>
+      <point x="582.0" y="446.0" type="line"/>
+      <point x="582.0" y="512.0" type="line"/>
+      <point x="406.0" y="512.0" type="line"/>
+    </contour>
+    <component base="f"/>
+    <component base="f" xOffset="246.0"/>
+    <component base="i" xOffset="517.0"/>
+  </outline>
+</glyph>

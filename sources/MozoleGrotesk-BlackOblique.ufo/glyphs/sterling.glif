@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sterling" format="2">
+  <advance width="562.0"/>
+  <unicode hex="00A3"/>
+  <outline>
+    <contour>
+      <point x="-26.84" y="0.0" type="line"/>
+      <point x="479.16" y="0.0" type="line"/>
+      <point x="506.37" y="128.0" type="line"/>
+      <point x="196.37" y="128.0" type="line"/>
+      <point x="277.14" y="508.0" type="line"/>
+      <point x="289.23" y="564.86"/>
+      <point x="323.54" y="598.0"/>
+      <point x="370.35" y="598.0" type="curve"/>
+      <point x="409.48" y="598.0"/>
+      <point x="435.25" y="554.83"/>
+      <point x="423.6" y="500.0" type="curve"/>
+      <point x="571.44" y="500.0" type="line"/>
+      <point x="597.24" y="621.38"/>
+      <point x="512.9" y="724.0"/>
+      <point x="394.05" y="724.0" type="curve"/>
+      <point x="251.9" y="724.0"/>
+      <point x="152.15" y="644.46"/>
+      <point x="123.14" y="508.0" type="curve"/>
+      <point x="42.37" y="128.0" type="line"/>
+      <point x="0.37" y="128.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="37.57" y="303.0" type="line"/>
+      <point x="375.57" y="303.0" type="line"/>
+      <point x="398.95" y="413.0" type="line"/>
+      <point x="60.95" y="413.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

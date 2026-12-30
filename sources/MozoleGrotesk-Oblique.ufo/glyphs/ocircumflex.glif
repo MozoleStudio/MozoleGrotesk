@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ocircumflex" format="2">
+  <advance width="558"/>
+  <unicode hex="00F4"/>
+  <anchor x="370.52" y="688.6" name="top"/>
+  <outline>
+    <component base="o"/>
+    <component base="circumflexcomb" xOffset="236.91" yOffset="-198.0"/>
+  </outline>
+</glyph>

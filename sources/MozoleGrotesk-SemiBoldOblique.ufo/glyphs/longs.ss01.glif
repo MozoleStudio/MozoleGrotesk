@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="longs.ss01" format="2">
+  <advance width="309.09"/>
+  <outline>
+    <contour>
+      <point x="3.16" y="0.0" type="line"/>
+      <point x="119.16" y="0.0" type="line"/>
+      <point x="241.59" y="576.0" type="line" smooth="yes"/>
+      <point x="256.4" y="645.67"/>
+      <point x="295.38" y="658.0"/>
+      <point x="371.02" y="658.0" type="curve"/>
+      <point x="395.46" y="749.0" type="line"/>
+      <point x="387.71" y="749.29"/>
+      <point x="380.05" y="749.4"/>
+      <point x="372.48" y="749.31" type="curve" smooth="yes"/>
+      <point x="325.3" y="748.78"/>
+      <point x="281.7" y="740.84"/>
+      <point x="244.31" y="723.74" type="curve" smooth="yes"/>
+      <point x="184.37" y="696.34"/>
+      <point x="140.36" y="645.46"/>
+      <point x="123.04" y="564.0" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

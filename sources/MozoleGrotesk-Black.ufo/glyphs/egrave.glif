@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="egrave" format="2">
+  <advance width="584"/>
+  <unicode hex="00E8"/>
+  <anchor x="354" y="-10" name="ogonek"/>
+  <anchor x="285.0" y="722.0" name="top"/>
+  <outline>
+    <component base="e"/>
+    <component base="gravecomb" xOffset="293" yOffset="-190"/>
+  </outline>
+</glyph>

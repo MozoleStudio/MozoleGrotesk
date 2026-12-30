@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="onesuperior" format="2">
+  <advance width="201"/>
+  <unicode hex="00B9"/>
+  <outline>
+    <contour>
+      <point x="128.2" y="316.0" type="line"/>
+      <point x="181.82" y="316" type="line"/>
+      <point x="266.1" y="712.5" type="line"/>
+      <point x="228.7" y="712.5" type="line"/>
+      <point x="131.97" y="676.34" type="line"/>
+      <point x="122.52" y="672.59"/>
+      <point x="119.46" y="669.47"/>
+      <point x="117.86" y="661.96" type="curve"/>
+      <point x="111.0" y="629.8" type="line"/>
+      <point x="169.2" y="629.8"/>
+      <point x="191.5" y="613.5"/>
+      <point x="183.3" y="575.1" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

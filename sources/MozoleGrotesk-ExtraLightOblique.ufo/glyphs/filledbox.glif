@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="filledbox" format="2">
+  <advance width="600"/>
+  <unicode hex="25A0"/>
+  <outline>
+    <contour>
+      <point x="1.84" y="38.5" type="line"/>
+      <point x="504.84" y="38.5" type="line"/>
+      <point x="611.76" y="541.5" type="line"/>
+      <point x="108.76" y="541.5" type="line"/>
+    </contour>
+  </outline>
+</glyph>

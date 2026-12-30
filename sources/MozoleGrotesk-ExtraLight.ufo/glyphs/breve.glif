@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="breve" format="2">
+  <advance width="380"/>
+  <unicode hex="02D8"/>
+  <anchor x="190.0" y="714.0" name="top"/>
+  <outline>
+    <component base="brevecomb" xOffset="190" yOffset="-172"/>
+  </outline>
+</glyph>

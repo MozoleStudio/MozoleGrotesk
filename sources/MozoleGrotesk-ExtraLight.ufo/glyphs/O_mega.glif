@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Omega" format="2">
+  <advance width="734"/>
+  <unicode hex="03A9"/>
+  <unicode hex="2126"/>
+  <outline>
+    <contour>
+      <point x="685.4" y="0" type="line"/>
+      <point x="685.4" y="45" type="line"/>
+      <point x="525" y="45" type="line"/>
+      <point x="639.8" y="183"/>
+      <point x="676" y="321.3"/>
+      <point x="676" y="413.2" type="curve" smooth="yes"/>
+      <point x="676" y="581.3"/>
+      <point x="545.2" y="724"/>
+      <point x="369" y="724" type="curve" smooth="yes"/>
+      <point x="170.9" y="724"/>
+      <point x="55.5" y="569"/>
+      <point x="55.5" y="413.2" type="curve" smooth="yes"/>
+      <point x="55.5" y="318.1"/>
+      <point x="96.8" y="175"/>
+      <point x="205.9" y="45" type="curve"/>
+      <point x="48.6" y="45" type="line"/>
+      <point x="48.6" y="0" type="line"/>
+      <point x="315.1" y="0" type="line"/>
+      <point x="315.1" y="45" type="line"/>
+      <point x="271.6" y="45" type="line"/>
+      <point x="134.5" y="197"/>
+      <point x="105.8" y="337.7"/>
+      <point x="105.8" y="414.1" type="curve" smooth="yes"/>
+      <point x="105.8" y="555.2"/>
+      <point x="210.4" y="679.7"/>
+      <point x="365.1" y="679.7" type="curve" smooth="yes"/>
+      <point x="515.7" y="679.7"/>
+      <point x="626.1" y="561"/>
+      <point x="626.1" y="407.6" type="curve" smooth="yes"/>
+      <point x="626.1" y="318.8"/>
+      <point x="586.5" y="184.9"/>
+      <point x="463" y="45" type="curve"/>
+      <point x="418.5" y="45" type="line"/>
+      <point x="418.5" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

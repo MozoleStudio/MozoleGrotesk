@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="napostrophe" format="2">
+  <advance width="680.05"/>
+  <unicode hex="0149"/>
+  <anchor x="395.45" y="526" name="top"/>
+  <anchor x="410.55" y="0" name="bottom"/>
+  <outline>
+    <component base="quoteright"/>
+    <component base="n" xOffset="120.05"/>
+  </outline>
+</glyph>

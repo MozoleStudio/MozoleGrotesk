@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uring" format="2">
+  <advance width="620"/>
+  <unicode hex="016F"/>
+  <anchor x="493.16" y="0" name="ogonek"/>
+  <anchor x="406.47" y="726.0" name="top"/>
+  <outline>
+    <component base="u"/>
+    <component base="ringcomb" xOffset="266.61" yOffset="-190.0"/>
+  </outline>
+</glyph>

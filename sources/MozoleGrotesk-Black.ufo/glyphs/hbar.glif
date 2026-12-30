@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hbar" format="2">
+  <advance width="622"/>
+  <unicode hex="0127"/>
+  <anchor x="315" y="744" name="top"/>
+  <outline>
+    <contour>
+      <point x="14" y="580.16" type="line"/>
+      <point x="270" y="580.16" type="line"/>
+      <point x="270" y="683.84" type="line"/>
+      <point x="14" y="683.84" type="line"/>
+    </contour>
+    <component base="h" xOffset="2"/>
+  </outline>
+</glyph>

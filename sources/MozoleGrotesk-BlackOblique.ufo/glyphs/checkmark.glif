@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="checkmark" format="2">
+  <advance width="672"/>
+  <unicode hex="2713"/>
+  <outline>
+    <contour>
+      <point x="37.8" y="275.89" type="line"/>
+      <point x="207.37" y="26.71" type="line"/>
+      <point x="687.14" y="489.71" type="line"/>
+      <point x="623.47" y="553.29" type="line"/>
+      <point x="236.94" y="180.28" type="line"/>
+      <point x="126.55" y="342.5" type="line"/>
+    </contour>
+  </outline>
+</glyph>

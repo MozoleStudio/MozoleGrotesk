@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zero" format="2">
+  <advance width="626.0"/>
+  <unicode hex="0030"/>
+  <outline>
+    <contour>
+      <point x="313.0" y="-16.0" type="curve"/>
+      <point x="468.61" y="-16.0"/>
+      <point x="579.0" y="143.84"/>
+      <point x="579.0" y="354.0" type="curve"/>
+      <point x="579.0" y="564.16"/>
+      <point x="468.61" y="724.0"/>
+      <point x="313.0" y="724.0" type="curve"/>
+      <point x="157.39" y="724.0"/>
+      <point x="47.0" y="564.16"/>
+      <point x="47.0" y="354.0" type="curve"/>
+      <point x="47.0" y="143.84"/>
+      <point x="157.39" y="-16.0"/>
+    </contour>
+    <contour>
+      <point x="313.0" y="60.0" type="curve"/>
+      <point x="205.0" y="60.0"/>
+      <point x="133.0" y="189.36"/>
+      <point x="133.0" y="354.0" type="curve"/>
+      <point x="133.0" y="518.64"/>
+      <point x="205.0" y="648.0"/>
+      <point x="313.0" y="648.0" type="curve"/>
+      <point x="421.0" y="648.0"/>
+      <point x="493.0" y="518.64"/>
+      <point x="493.0" y="354.0" type="curve"/>
+      <point x="493.0" y="189.36"/>
+      <point x="421.0" y="60.0"/>
+    </contour>
+  </outline>
+</glyph>

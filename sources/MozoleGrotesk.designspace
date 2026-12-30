@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="200" maximum="900" default="400">
+      <map input="200" output="200" />
+      <map input="300" output="295" />
+      <map input="400" output="400" />
+      <map input="500" output="516" />
+      <map input="560" output="580" />
+      <map input="580" output="603" />
+      <map input="600" output="622" />
+      <map input="700" output="715" />
+      <map input="800" output="807" />
+      <map input="900" output="900" />
+    </axis>
+  </axes>
+  <sources>
+    <source filename="MozoleGrotesk-ExtraLight.ufo" familyname="Mozole Grotesk" stylename="ExtraLight">
+      <location>
+        <dimension name="Weight" xvalue="200" />
+      </location>
+    </source>
+    <source filename="MozoleGrotesk-Regular.ufo" familyname="Mozole Grotesk" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400" />
+      </location>
+    </source>
+    <source filename="MozoleGrotesk-SemiBold.ufo" familyname="Mozole Grotesk" stylename="SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="580" />
+      </location>
+    </source>
+    <source filename="MozoleGrotesk-Black.ufo" familyname="Mozole Grotesk" stylename="Black">
+      <location>
+        <dimension name="Weight" xvalue="900" />
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Mozole Grotesk" stylename="ExtraLight" filename="instances/MozoleGrotesk-ExtraLight.ufo" stylemapfamilyname="Mozole Grotesk ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="Light" filename="instances/MozoleGrotesk-Light.ufo" stylemapfamilyname="Mozole Grotesk Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="295" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="Regular" filename="instances/MozoleGrotesk-Regular.ufo" stylemapfamilyname="Mozole Grotesk" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="Medium" filename="instances/MozoleGrotesk-Medium.ufo" stylemapfamilyname="Mozole Grotesk Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="516" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="SemiBold" filename="instances/MozoleGrotesk-SemiBold.ufo" stylemapfamilyname="Mozole Grotesk SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="622" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="Bold" filename="instances/MozoleGrotesk-Bold.ufo" stylemapfamilyname="Mozole Grotesk" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="715" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="ExtraBold" filename="instances/MozoleGrotesk-ExtraBold.ufo" stylemapfamilyname="Mozole Grotesk ExtraBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="807" />
+      </location>
+    </instance>
+    <instance familyname="Mozole Grotesk" stylename="Black" filename="instances/MozoleGrotesk-Black.ufo" stylemapfamilyname="Mozole Grotesk Black" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="900" />
+      </location>
+    </instance>
+  </instances>
+</designspace>

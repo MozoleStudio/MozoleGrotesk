@@ -1,0 +1,30 @@
+# Build artifacts (gftools builder / ninja)
+build.ninja
+.ninja_deps
+.ninja_log
+sources/instance_ufos/
+sources/master_ufo/
+sources/instances/
+instance_ufos/
+master_ufo/
+out/
+
+# Python cache & virtualenv
+__pycache__/
+*.py[cod]
+.venv/
+
+# Logs
+*.log
+
+# Editor & OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

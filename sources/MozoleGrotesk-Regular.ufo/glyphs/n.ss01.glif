@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="n.ss01" format="2">
+  <advance width="546"/>
+  <anchor x="261.45" y="526" name="top"/>
+  <anchor x="276.55" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="63.0" y="512.0" type="line"/>
+      <point x="63.0" y="0.0" type="line"/>
+      <point x="149.0" y="0.0" type="line"/>
+      <point x="149.0" y="286.72" type="line"/>
+      <point x="149.0" y="387.33"/>
+      <point x="206.24" y="449.0"/>
+      <point x="282.12" y="449.0" type="curve"/>
+      <point x="352.16" y="449.0"/>
+      <point x="405.0" y="387.33"/>
+      <point x="405.0" y="286.72" type="curve"/>
+      <point x="405.0" y="0.0" type="line"/>
+      <point x="491.0" y="0.0" type="line"/>
+      <point x="491.0" y="302.08" type="line"/>
+      <point x="491.0" y="430.79"/>
+      <point x="419.74" y="524.0"/>
+      <point x="312.84" y="524.0" type="curve"/>
+      <point x="237.47" y="524.0"/>
+      <point x="183.41" y="492.08"/>
+      <point x="149.0" y="440.0" type="curve"/>
+      <point x="149.0" y="512.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

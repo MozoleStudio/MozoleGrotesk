@@ -1,0 +1,84 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@combiningTop = [
+  acutecomb brevecomb caroncomb circumflexcomb dieresiscomb
+  dotaccentcomb gravecomb hungarumlautcomb macroncomb ringcomb tildecomb
+];
+@combiningBottom = [
+  cedillacomb commaaccentcomb ogonekcomb
+];
+
+feature ccmp {
+  sub iogonek' @combiningTop by dotlessi ogonekcomb;
+  sub iogonek' @combiningBottom @combiningTop by dotlessi ogonekcomb;
+  sub i' @combiningTop by dotlessi;
+  sub i' @combiningBottom @combiningTop by dotlessi;
+  sub j' @combiningTop by dotlessj;
+  sub j' @combiningBottom @combiningTop by dotlessj;
+} ccmp;
+
+feature liga {
+  sub f f l by ffl;
+  sub f f i by ffi;
+  sub f f by ff;
+  sub f i by fi;
+  sub f l by fl;
+} liga;
+
+feature ss01 {
+  featureNames {
+    name 3 1 0x0409 "Spurless Alternates";
+  };
+  sub l by l.ss01;
+  sub lslash by lslash.ss01;
+  sub longs by longs.ss01;
+  sub m by m.ss01;
+  sub n by n.ss01;
+  sub r by r.ss01;
+  sub eng by eng.ss01;
+  sub lacute by lacute.ss01;
+  sub lcaron by lcaron.ss01;
+  sub lcommaaccent by lcommaaccent.ss01;
+  sub ldot by ldot.ss01;
+  sub nacute by nacute.ss01;
+  sub napostrophe by napostrophe.ss01;
+  sub ncaron by ncaron.ss01;
+  sub ncommaaccent by ncommaaccent.ss01;
+  sub ntilde by ntilde.ss01;
+  sub racute by racute.ss01;
+  sub rcaron by rcaron.ss01;
+  sub rcommaaccent by rcommaaccent.ss01;
+} ss01;
+
+feature ss02 {
+  featureNames {
+    name 3 1 0x0409 "Alternate Ampersand";
+  };
+  sub ampersand by ampersand.ss02;
+} ss02;
+feature tnum {
+  sub zero by zero.tnum;
+  sub one by one.tnum;
+  sub two by two.tnum;
+  sub three by three.tnum;
+  sub four by four.tnum;
+  sub five by five.tnum;
+  sub six by six.tnum;
+  sub seven by seven.tnum;
+  sub eight by eight.tnum;
+  sub nine by nine.tnum;
+} tnum;
+
+feature pnum {
+  sub zero.tnum by zero;
+  sub one.tnum by one;
+  sub two.tnum by two;
+  sub three.tnum by three;
+  sub four.tnum by four;
+  sub five.tnum by five;
+  sub six.tnum by six;
+  sub seven.tnum by seven;
+  sub eight.tnum by eight;
+  sub nine.tnum by nine;
+} pnum;

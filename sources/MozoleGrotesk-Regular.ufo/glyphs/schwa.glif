@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="schwa" format="2">
+  <advance width="567"/>
+  <unicode hex="0259"/>
+  <anchor x="283.5" y="526.0" name="top"/>
+  <outline>
+    <contour>
+      <point x="30.0" y="288.0" type="line"/>
+      <point x="30.0" y="222.0" type="line"/>
+      <point x="30.0" y="85.12"/>
+      <point x="133.33" y="-14.0"/>
+      <point x="278.98" y="-14.0" type="curve"/>
+      <point x="426.89" y="-14.0"/>
+      <point x="534.0" y="102.64"/>
+      <point x="534.0" y="256.0" type="curve"/>
+      <point x="534.0" y="409.36"/>
+      <point x="426.89" y="526.0"/>
+      <point x="278.98" y="526.0" type="curve"/>
+      <point x="133.33" y="526.0"/>
+      <point x="48.96" y="455.21"/>
+      <point x="32.0" y="362.0" type="curve"/>
+      <point x="110.0" y="353.59" type="line"/>
+      <point x="120.88" y="404.75"/>
+      <point x="177.63" y="443.01"/>
+      <point x="248.34" y="449.31" type="curve"/>
+      <point x="258.45" y="450.21"/>
+      <point x="268.84" y="450.46"/>
+      <point x="279.42" y="450.0" type="curve"/>
+      <point x="377.1" y="445.74"/>
+      <point x="448.0" y="381.96"/>
+      <point x="448.0" y="288.0" type="curve"/>
+    </contour>
+    <contour>
+      <point x="447.0" y="222.0" type="line"/>
+      <point x="447.0" y="121.56"/>
+      <point x="373.26" y="60.0"/>
+      <point x="279.42" y="60.0" type="curve"/>
+      <point x="185.58" y="60.0"/>
+      <point x="111.84" y="121.56"/>
+      <point x="111.84" y="222.0" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

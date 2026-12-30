@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="l.ss01" format="2">
+  <advance width="277"/>
+  <anchor x="243.29" y="744" name="top"/>
+  <anchor x="84.85" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="151.3" y="744" type="line"/>
+      <point x="-6.84" y="0.0" type="line"/>
+      <point x="177.16" y="0.0" type="line"/>
+      <point x="335.3" y="744" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="mu" format="2">
+  <advance width="555"/>
+  <unicode hex="00B5"/>
+  <anchor x="336.82" y="530.0" name="top"/>
+  <anchor x="425.16" y="0" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="-43.9" y="-212" type="line"/>
+      <point x="72.1" y="-212" type="line"/>
+      <point x="168.2" y="240.0" type="line"/>
+      <point x="52.2" y="240.0" type="line"/>
+    </contour>
+    <component base="u"/>
+  </outline>
+</glyph>

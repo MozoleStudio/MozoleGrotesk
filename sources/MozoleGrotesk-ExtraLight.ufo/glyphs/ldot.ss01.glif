@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ldot.ss01" format="2">
+  <advance width="358"/>
+  <anchor x="99.3" y="744" name="top"/>
+  <anchor x="99.3" y="0" name="bottom"/>
+  <outline>
+    <component base="l.ss01"/>
+    <component base="periodcentered" xOffset="188.8" yOffset="7"/>
+  </outline>
+</glyph>

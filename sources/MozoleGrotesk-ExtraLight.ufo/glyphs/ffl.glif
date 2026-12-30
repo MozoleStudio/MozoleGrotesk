@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ffl" format="2">
+  <advance width="702"/>
+  <unicode hex="FB04"/>
+  <anchor x="223.9" y="0.0" name="caret_1"/>
+  <anchor x="510.9" y="0.0" name="caret_2"/>
+  <outline>
+    <contour>
+      <point x="148.9" y="469.4" type="line"/>
+      <point x="312.9" y="469.4" type="line"/>
+      <point x="312.9" y="512" type="line"/>
+      <point x="148.9" y="512" type="line"/>
+    </contour>
+    <component base="f"/>
+    <component base="f" xOffset="223.9"/>
+    <component base="l.ss01" xOffset="510.9"/>
+  </outline>
+</glyph>

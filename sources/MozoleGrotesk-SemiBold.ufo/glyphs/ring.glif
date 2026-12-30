@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ring" format="2">
+  <advance width="264.0"/>
+  <unicode hex="02DA"/>
+  <anchor x="132.0" y="714.0" name="top"/>
+  <outline>
+    <component base="ringcomb" xOffset="132.0" yOffset="-192.0"/>
+  </outline>
+</glyph>

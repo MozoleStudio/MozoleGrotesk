@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dcroat" format="2">
+  <advance width="652"/>
+  <unicode hex="0111"/>
+  <outline>
+    <contour>
+      <point x="355.33" y="560.64" type="line"/>
+      <point x="719.33" y="560.64" type="line"/>
+      <point x="746.26" y="687.36" type="line"/>
+      <point x="382.26" y="687.36" type="line"/>
+    </contour>
+    <component base="d"/>
+  </outline>
+</glyph>

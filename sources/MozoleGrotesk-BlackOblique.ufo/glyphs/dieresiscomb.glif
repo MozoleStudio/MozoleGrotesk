@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscomb" format="2">
+  <unicode hex="0308"/>
+  <anchor x="99.05" y="724.0" name="_top"/>
+  <anchor x="135.61" y="896.0" name="top"/>
+  <outline>
+    <contour>
+      <point x="9.83" y="770.0" type="curve" smooth="yes"/>
+      <point x="66.14" y="770.0"/>
+      <point x="77.89" y="779.68"/>
+      <point x="89.86" y="836.0" type="curve" smooth="yes"/>
+      <point x="99.87" y="883.08"/>
+      <point x="84.97" y="902.0"/>
+      <point x="37.89" y="902.0" type="curve" smooth="yes"/>
+      <point x="-18.43" y="902.0"/>
+      <point x="-30.17" y="892.32"/>
+      <point x="-42.14" y="836.0" type="curve" smooth="yes"/>
+      <point x="-52.15" y="788.92"/>
+      <point x="-37.26" y="770.0"/>
+    </contour>
+    <contour>
+      <point x="207.83" y="770.0" type="curve" smooth="yes"/>
+      <point x="264.14" y="770.0"/>
+      <point x="275.89" y="779.68"/>
+      <point x="287.86" y="836.0" type="curve" smooth="yes"/>
+      <point x="297.87" y="883.08"/>
+      <point x="282.97" y="902.0"/>
+      <point x="235.89" y="902.0" type="curve" smooth="yes"/>
+      <point x="179.57" y="902.0"/>
+      <point x="167.83" y="892.32"/>
+      <point x="155.86" y="836.0" type="curve" smooth="yes"/>
+      <point x="145.85" y="788.92"/>
+      <point x="160.74" y="770.0"/>
+    </contour>
+  </outline>
+</glyph>

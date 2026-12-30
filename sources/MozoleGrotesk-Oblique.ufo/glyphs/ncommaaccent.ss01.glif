@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ncommaaccent.ss01" format="2">
+  <advance width="546"/>
+  <anchor x="318.42" y="526" name="top"/>
+  <outline>
+    <component base="n.ss01"/>
+    <component base="commaaccentcomb" xOffset="276.55"/>
+  </outline>
+</glyph>

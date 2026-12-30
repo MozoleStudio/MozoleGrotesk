@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Otilde" format="2">
+  <advance width="766.0"/>
+  <unicode hex="00D5"/>
+  <anchor x="516.04" y="883.9" name="top"/>
+  <outline>
+    <component base="O"/>
+    <component base="tildecomb" xOffset="383.0"/>
+  </outline>
+</glyph>

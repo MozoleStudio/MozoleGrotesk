@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ae" format="2">
+  <advance width="907"/>
+  <unicode hex="00E6"/>
+  <anchor x="616.0" y="534" name="top"/>
+  <anchor x="677.0" y="-10" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="205.25" y="-14.0" type="curve" smooth="yes"/>
+      <point x="313.4" y="-14.0"/>
+      <point x="401.9" y="52.2"/>
+      <point x="451.0" y="170.0" type="curve"/>
+      <point x="451.0" y="190.0" type="line"/>
+      <point x="532.05" y="190.0" type="line"/>
+      <point x="532.05" y="311.5" type="line" smooth="yes"/>
+      <point x="532.05" y="459.83"/>
+      <point x="449.08" y="534.0"/>
+      <point x="283.15" y="534.0" type="curve" smooth="yes"/>
+      <point x="138.93" y="534.0"/>
+      <point x="48.84" y="479.67"/>
+      <point x="28.55" y="353.1" type="curve"/>
+      <point x="210.95" y="347.29" type="line"/>
+      <point x="216.65" y="389.21"/>
+      <point x="240.72" y="410.17"/>
+      <point x="283.15" y="410.17" type="curve" smooth="yes"/>
+      <point x="323.75" y="410.17"/>
+      <point x="348.05" y="381.18"/>
+      <point x="348.05" y="326.98" type="curve"/>
+      <point x="193.85" y="294.09" type="line" smooth="yes"/>
+      <point x="82.42" y="269.59"/>
+      <point x="20.0" y="224.78"/>
+      <point x="20.0" y="131.57" type="curve" smooth="yes"/>
+      <point x="20.0" y="40.77"/>
+      <point x="97.32" y="-14.0"/>
+    </contour>
+    <contour>
+      <point x="256.55" y="106.41" type="curve" smooth="yes"/>
+      <point x="229.97" y="106.41"/>
+      <point x="209.05" y="120.6"/>
+      <point x="209.05" y="148.98" type="curve" smooth="yes"/>
+      <point x="209.05" y="181.25"/>
+      <point x="236.21" y="194.39"/>
+      <point x="264.15" y="201.22" type="curve" smooth="yes"/>
+      <point x="348.05" y="222.5" type="line"/>
+      <point x="348.05" y="205.09" type="line" smooth="yes"/>
+      <point x="348.05" y="137.48"/>
+      <point x="308.22" y="106.41"/>
+    </contour>
+    <component base="e" xOffset="323.0"/>
+  </outline>
+</glyph>

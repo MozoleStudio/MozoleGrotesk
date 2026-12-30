@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="triagrt" format="2">
+  <advance width="572.97"/>
+  <unicode hex="25B6"/>
+  <outline>
+    <contour>
+      <point x="535.77" y="290.0" type="line"/>
+      <point x="110.32" y="570.0" type="line"/>
+      <point x="-8.71" y="10.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="wdieresis" format="2">
+  <advance width="724"/>
+  <unicode hex="1E85"/>
+  <anchor x="444.89" y="648.0" name="top"/>
+  <outline>
+    <component base="w"/>
+    <component base="dieresiscomb" xOffset="319.91" yOffset="-198"/>
+  </outline>
+</glyph>

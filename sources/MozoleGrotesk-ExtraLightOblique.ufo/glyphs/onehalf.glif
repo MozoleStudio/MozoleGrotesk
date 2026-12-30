@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="onehalf" format="2">
+  <advance width="643"/>
+  <unicode hex="00BD"/>
+  <outline>
+    <contour>
+      <point x="26.93" y="-10" type="line"/>
+      <point x="61.93" y="-10" type="line"/>
+      <point x="564.68" y="718" type="line"/>
+      <point x="529.68" y="718" type="line"/>
+    </contour>
+    <contour>
+      <point x="116.59" y="325.7" type="line"/>
+      <point x="149.59" y="325.7" type="line"/>
+      <point x="230.85" y="708" type="line"/>
+      <point x="205.55" y="708" type="line"/>
+      <point x="127.93" y="674.5" type="line"/>
+      <point x="122.54" y="672.2"/>
+      <point x="120.62" y="670.2"/>
+      <point x="119.64" y="665.6" type="curve"/>
+      <point x="114.96" y="643.6" type="line"/>
+      <point x="165.32" y="643.6"/>
+      <point x="181.99" y="633.36"/>
+      <point x="176.91" y="609.5" type="curve"/>
+    </contour>
+    <contour>
+      <point x="303.96" y="0" type="line"/>
+      <point x="555.56" y="0" type="line"/>
+      <point x="561.94" y="30" type="line"/>
+      <point x="355.94" y="30" type="line"/>
+      <point x="474.59" y="122" type="line"/>
+      <point x="520.17" y="157.2"/>
+      <point x="590.74" y="207.4"/>
+      <point x="605.43" y="276.5" type="curve"/>
+      <point x="618.83" y="339.52"/>
+      <point x="572.44" y="391.0"/>
+      <point x="509.87" y="391" type="curve"/>
+      <point x="435.69" y="391.0"/>
+      <point x="381.74" y="347.56"/>
+      <point x="365.51" y="271.2" type="curve"/>
+      <point x="397.61" y="271.2" type="line"/>
+      <point x="409.9" y="329.04"/>
+      <point x="449.5" y="361.6"/>
+      <point x="503.42" y="361.6" type="curve"/>
+      <point x="549.78" y="361.6"/>
+      <point x="582.11" y="322.04"/>
+      <point x="572.43" y="276.5" type="curve"/>
+      <point x="560.08" y="218.4"/>
+      <point x="492.72" y="172"/>
+      <point x="441.14" y="132.1" type="curve"/>
+      <point x="310.57" y="31.1" type="line"/>
+    </contour>
+  </outline>
+</glyph>

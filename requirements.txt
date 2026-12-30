@@ -1,0 +1,7 @@
+gftools>=0.10.0
+fontmake>=3.10.0
+fonttools>=4.55.0
+skia-pathops>=0.8.0
+ufoLib2>=0.16.0
+ufolint>=1.2.0
+opentype-sanitizer>=9.1.0

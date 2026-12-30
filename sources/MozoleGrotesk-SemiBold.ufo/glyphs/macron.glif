@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="macron" format="2">
+  <advance width="412.0"/>
+  <unicode hex="00AF"/>
+  <anchor x="206.0" y="682.0" name="top"/>
+  <outline>
+    <component base="macroncomb" xOffset="206.0" yOffset="-156.0"/>
+  </outline>
+</glyph>

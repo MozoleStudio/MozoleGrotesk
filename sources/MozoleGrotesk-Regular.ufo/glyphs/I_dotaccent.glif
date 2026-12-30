@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idotaccent" format="2">
+  <advance width="236.0"/>
+  <unicode hex="0130"/>
+  <anchor x="142.0" y="0" name="ogonek"/>
+  <anchor x="118.0" y="852.0" name="top"/>
+  <outline>
+    <component base="I"/>
+    <component base="dotaccentcomb" xOffset="118.0"/>
+  </outline>
+</glyph>

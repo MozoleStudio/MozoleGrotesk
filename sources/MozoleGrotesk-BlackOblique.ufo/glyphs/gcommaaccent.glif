@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gcommaaccent" format="2">
+  <advance width="616"/>
+  <unicode hex="0123"/>
+  <outline>
+    <contour>
+      <point x="354.14" y="588" type="curve"/>
+      <point x="399.52" y="588.0"/>
+      <point x="409.01" y="595.82"/>
+      <point x="418.65" y="641.2" type="curve"/>
+      <point x="426.72" y="679.14"/>
+      <point x="414.42" y="694.4"/>
+      <point x="373.57" y="694.4" type="curve"/>
+      <point x="382.42" y="736.06"/>
+      <point x="404.29" y="755.16"/>
+      <point x="419.01" y="781.2" type="curve"/>
+      <point x="375.52" y="774.2" type="line"/>
+      <point x="354.04" y="742.28"/>
+      <point x="326.86" y="709.95"/>
+      <point x="312.25" y="641.2" type="curve"/>
+      <point x="304.19" y="603.26"/>
+      <point x="316.2" y="588.0"/>
+    </contour>
+    <component base="g"/>
+  </outline>
+</glyph>

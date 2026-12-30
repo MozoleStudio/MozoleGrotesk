@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Eth" format="2">
+  <advance width="779"/>
+  <unicode hex="00D0"/>
+  <anchor x="488.05" y="724" name="top"/>
+  <outline>
+    <contour>
+      <point x="-15.13" y="309.12" type="line"/>
+      <point x="327.87" y="309.12" type="line"/>
+      <point x="346.94" y="398.88" type="line"/>
+      <point x="3.94" y="398.88" type="line"/>
+    </contour>
+    <component base="D" xOffset="46.0"/>
+  </outline>
+</glyph>

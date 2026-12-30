@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="emacron" format="2">
+  <advance width="570"/>
+  <unicode hex="0113"/>
+  <anchor x="348.0" y="-10" name="ogonek"/>
+  <anchor x="287.0" y="644.0" name="top"/>
+  <outline>
+    <component base="e"/>
+    <component base="macroncomb" xOffset="287.0" yOffset="-194.0"/>
+  </outline>
+</glyph>

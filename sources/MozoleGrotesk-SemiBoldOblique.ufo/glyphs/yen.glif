@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yen" format="2">
+  <advance width="700"/>
+  <unicode hex="00A5"/>
+  <outline>
+    <contour>
+      <point x="233.66" y="0" type="line"/>
+      <point x="356.66" y="0" type="line"/>
+      <point x="415.75" y="278" type="line"/>
+      <point x="773.65" y="708" type="line"/>
+      <point x="643.06" y="708" type="line"/>
+      <point x="382.69" y="395.17" type="line"/>
+      <point x="255.3" y="708" type="line"/>
+      <point x="117.65" y="708" type="line"/>
+      <point x="292.75" y="278" type="line"/>
+    </contour>
+    <contour>
+      <point x="94.12" y="108" type="line"/>
+      <point x="542.12" y="108" type="line"/>
+      <point x="558.16" y="183.48" type="line"/>
+      <point x="110.16" y="183.48" type="line"/>
+    </contour>
+    <contour>
+      <point x="126.43" y="260" type="line"/>
+      <point x="574.43" y="260" type="line"/>
+      <point x="590.47" y="335.48" type="line"/>
+      <point x="142.47" y="335.48" type="line"/>
+    </contour>
+  </outline>
+</glyph>

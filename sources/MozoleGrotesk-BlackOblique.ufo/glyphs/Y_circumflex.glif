@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ycircumflex" format="2">
+  <advance width="772.0"/>
+  <unicode hex="0176"/>
+  <anchor x="526.18" y="917.48" name="top"/>
+  <outline>
+    <component base="Y"/>
+    <component base="circumflexcomb" xOffset="386.0"/>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cdotaccent" format="2">
+  <advance width="580"/>
+  <unicode hex="010B"/>
+  <anchor x="301.5" y="0" name="bottom"/>
+  <anchor x="298.0" y="712.0" name="top"/>
+  <outline>
+    <component base="c"/>
+    <component base="dotaccentcomb" xOffset="298" yOffset="-190"/>
+  </outline>
+</glyph>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lcaron" format="2">
+  <advance width="556"/>
+  <unicode hex="013D"/>
+  <anchor x="294.0" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="278.32" y="708" type="curve"/>
+      <point x="242.83" y="708"/>
+      <point x="233" y="698.17"/>
+      <point x="233" y="662.68" type="curve"/>
+      <point x="233" y="627.19"/>
+      <point x="242.83" y="617.36"/>
+      <point x="281.04" y="617.36" type="curve"/>
+      <point x="281.04" y="575.43"/>
+      <point x="264.83" y="556.21"/>
+      <point x="256.48" y="530" type="curve"/>
+      <point x="293.92" y="537.8" type="line"/>
+      <point x="306.4" y="567.77"/>
+      <point x="323.64" y="598.13"/>
+      <point x="323.64" y="662.68" type="curve"/>
+      <point x="323.64" y="698.17"/>
+      <point x="313.81" y="708"/>
+    </contour>
+    <component base="L"/>
+  </outline>
+</glyph>

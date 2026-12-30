@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Icircumflex" format="2">
+  <advance width="236"/>
+  <unicode hex="00CE"/>
+  <anchor x="142.0" y="0" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="8" y="778" type="line"/>
+      <point x="76" y="778" type="line"/>
+      <point x="108.23" y="827.88" type="line" smooth="yes"/>
+      <point x="110.12" y="830.81"/>
+      <point x="115.15" y="833.2"/>
+      <point x="118" y="833.2" type="curve" smooth="yes"/>
+      <point x="120.85" y="833.2"/>
+      <point x="125.88" y="830.81"/>
+      <point x="127.77" y="827.88" type="curve" smooth="yes"/>
+      <point x="160" y="778" type="line"/>
+      <point x="228" y="778" type="line"/>
+      <point x="140.24" y="889.69" type="line" smooth="yes"/>
+      <point x="135.57" y="895.64"/>
+      <point x="124.19" y="900.5"/>
+      <point x="118" y="900.5" type="curve" smooth="yes"/>
+      <point x="111.81" y="900.5"/>
+      <point x="100.43" y="895.64"/>
+      <point x="95.76" y="889.69" type="curve" smooth="yes"/>
+    </contour>
+    <component base="I"/>
+  </outline>
+</glyph>

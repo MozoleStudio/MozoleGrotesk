@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="triagdn" format="2">
+  <advance width="648.0"/>
+  <unicode hex="25BC"/>
+  <outline>
+    <contour>
+      <point x="324.0" y="47.51" type="line"/>
+      <point x="604.0" y="532.49" type="line"/>
+      <point x="44.0" y="532.49" type="line"/>
+    </contour>
+  </outline>
+</glyph>

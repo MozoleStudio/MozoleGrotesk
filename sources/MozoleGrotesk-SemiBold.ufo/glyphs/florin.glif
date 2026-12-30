@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="florin" format="2">
+  <advance width="400.18"/>
+  <unicode hex="0192"/>
+  <outline>
+    <contour>
+      <point x="259.09" y="434.0" type="line"/>
+      <point x="345.09" y="434.0" type="line"/>
+      <point x="349.67" y="516.0" type="line"/>
+      <point x="259.09" y="516.0" type="line"/>
+      <point x="259.09" y="576.0" type="line"/>
+      <point x="259.09" y="639.96"/>
+      <point x="301.65" y="658.0"/>
+      <point x="371.09" y="658.0" type="curve"/>
+      <point x="376.18" y="749.0" type="line"/>
+      <point x="368.37" y="749.29"/>
+      <point x="360.69" y="749.4"/>
+      <point x="353.14" y="749.31" type="curve"/>
+      <point x="306.07" y="748.78"/>
+      <point x="264.16" y="740.84"/>
+      <point x="230.4" y="723.74" type="curve"/>
+      <point x="176.29" y="696.34"/>
+      <point x="143.09" y="645.46"/>
+      <point x="143.09" y="564.0" type="curve"/>
+      <point x="143.09" y="516.0" type="line"/>
+      <point x="81.09" y="516.0" type="line"/>
+      <point x="81.09" y="434.0" type="line"/>
+      <point x="143.09" y="434.0" type="line"/>
+      <point x="143.09" y="-32.66" type="line"/>
+      <point x="143.09" y="-96.62"/>
+      <point x="100.53" y="-114.66"/>
+      <point x="31.09" y="-114.66" type="curve"/>
+      <point x="26.0" y="-205.66" type="line"/>
+      <point x="33.81" y="-205.95"/>
+      <point x="41.49" y="-206.06"/>
+      <point x="49.04" y="-205.97" type="curve"/>
+      <point x="96.11" y="-205.44"/>
+      <point x="138.02" y="-197.5"/>
+      <point x="171.78" y="-180.4" type="curve"/>
+      <point x="225.89" y="-153.0"/>
+      <point x="259.09" y="-102.12"/>
+      <point x="259.09" y="-20.66" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

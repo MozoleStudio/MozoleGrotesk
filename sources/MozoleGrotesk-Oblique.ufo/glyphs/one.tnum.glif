@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="one.tnum" format="2">
+  <advance width="684"/>
+  <outline>
+    <contour>
+      <point x="268.85" y="72.0" type="line"/>
+      <point x="75.46000000000001" y="72.0" type="line"/>
+      <point x="60.16" y="0.0" type="line"/>
+      <point x="514.1600000000001" y="0.0" type="line"/>
+      <point x="529.46" y="72.0" type="line"/>
+      <point x="354.85" y="72.0" type="line"/>
+      <point x="490.04" y="708.0" type="line"/>
+      <point x="428.14" y="708.0" type="line"/>
+      <point x="277.7" y="640.05" type="line"/>
+      <point x="263.75" y="633.74"/>
+      <point x="259.21000000000004" y="628.8"/>
+      <point x="256.75" y="617.24" type="curve"/>
+      <point x="244.58" y="560.0" type="line"/>
+      <point x="335.88" y="560.0"/>
+      <point x="367.71" y="537.07"/>
+      <point x="355.58" y="480.0" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

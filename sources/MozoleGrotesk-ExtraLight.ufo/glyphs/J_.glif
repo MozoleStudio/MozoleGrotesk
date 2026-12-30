@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="J" format="2">
+  <advance width="526"/>
+  <unicode hex="004A"/>
+  <anchor x="398.0" y="724" name="top"/>
+  <outline>
+    <contour>
+      <point x="40.4" y="184.9" type="line"/>
+      <point x="40.4" y="78.8"/>
+      <point x="122.3" y="-16"/>
+      <point x="242" y="-16" type="curve"/>
+      <point x="368.8" y="-16"/>
+      <point x="445.3" y="97"/>
+      <point x="445.3" y="263.7" type="curve"/>
+      <point x="445.3" y="708" type="line"/>
+      <point x="395.8" y="708" type="line"/>
+      <point x="395.8" y="273.8" type="line"/>
+      <point x="395.8" y="135.2"/>
+      <point x="346.6" y="27.8"/>
+      <point x="242.4" y="27.8" type="curve"/>
+      <point x="153.6" y="27.8"/>
+      <point x="90.5" y="100.9"/>
+      <point x="90.5" y="184.9" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

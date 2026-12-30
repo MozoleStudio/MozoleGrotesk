@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="oe" format="2">
+  <advance width="1008"/>
+  <unicode hex="0153"/>
+  <anchor x="283.5" y="526" name="top"/>
+  <outline>
+    <component base="o"/>
+    <component base="e" xOffset="445.1"/>
+  </outline>
+</glyph>

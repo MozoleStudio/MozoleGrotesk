@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ecircumflex" format="2">
+  <advance width="567"/>
+  <unicode hex="00EA"/>
+  <anchor x="287.03" y="-10" name="ogonek"/>
+  <anchor x="376.52" y="688.6" name="top"/>
+  <outline>
+    <component base="e"/>
+    <component base="circumflexcomb" xOffset="242.91" yOffset="-198.0"/>
+  </outline>
+</glyph>

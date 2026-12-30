@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="germandbls" format="2">
+  <advance width="682.0"/>
+  <unicode hex="00DF"/>
+  <outline>
+    <contour>
+      <point x="48" y="0" type="line"/>
+      <point x="226" y="0" type="line"/>
+      <point x="226" y="544" type="line" smooth="yes"/>
+      <point x="226" y="598.3"/>
+      <point x="262.3" y="638"/>
+      <point x="334" y="638" type="curve" smooth="yes"/>
+      <point x="399.3" y="638"/>
+      <point x="442" y="605.1"/>
+      <point x="442" y="560" type="curve" smooth="yes"/>
+      <point x="442" y="508.4"/>
+      <point x="386.1" y="472"/>
+      <point x="314.9" y="472" type="curve"/>
+      <point x="314.9" y="404" type="line"/>
+      <point x="418.09" y="404"/>
+      <point x="480" y="343.73"/>
+      <point x="480" y="257" type="curve" smooth="yes"/>
+      <point x="480" y="170.27"/>
+      <point x="449.77" y="110"/>
+      <point x="399.4" y="110" type="curve" smooth="yes"/>
+      <point x="312" y="110" type="line"/>
+      <point x="312" y="0" type="line"/>
+      <point x="399.4" y="0" type="line" smooth="yes"/>
+      <point x="536.4" y="0"/>
+      <point x="624" y="91.5"/>
+      <point x="624" y="219" type="curve" smooth="yes"/>
+      <point x="624" y="329.2"/>
+      <point x="558.5" y="438"/>
+      <point x="468" y="438" type="curve"/>
+      <point x="531.8" y="438"/>
+      <point x="578" y="510.3"/>
+      <point x="578" y="578" type="curve" smooth="yes"/>
+      <point x="578" y="679.3"/>
+      <point x="474.6" y="752"/>
+      <point x="313" y="752" type="curve" smooth="yes"/>
+      <point x="136.3" y="752"/>
+      <point x="48" y="665.1"/>
+      <point x="48" y="544" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

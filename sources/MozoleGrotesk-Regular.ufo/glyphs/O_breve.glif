@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Obreve" format="2">
+  <advance width="758.0"/>
+  <unicode hex="014E"/>
+  <anchor x="379.0" y="884.0" name="top"/>
+  <outline>
+    <component base="O"/>
+    <component base="brevecomb" xOffset="379.0"/>
+  </outline>
+</glyph>

@@ -1,0 +1,2390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mozole Grotesk — Interactive Horizontal Specimen</title>
+<style>
+  @font-face {
+    font-family: "Mozole Grotesk";
+    src: url("../fonts/webfonts/MozoleGrotesk[wght].woff2") format("woff2"),
+         url("../fonts/variable/MozoleGrotesk[wght].ttf") format("truetype");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Mozole Grotesk";
+    src: url("../fonts/webfonts/MozoleGrotesk-Italic[wght].woff2") format("woff2"),
+         url("../fonts/variable/MozoleGrotesk-Italic[wght].ttf") format("truetype");
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  :root {
+    --ink: #0D0A07;
+    --ink-2: #191511;
+    --paper: #F4F1EA;
+    --paper-2: #E6E1D6;
+    --amethyst: #9046CF;
+    --amethyst-hi: #BD88F3;
+    --hud-h: 58px;
+    --safe-x: clamp(84px, 7.2vw, 118px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  ::selection {
+    background: var(--amethyst);
+    color: var(--paper);
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Mozole Grotesk", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    font-kerning: normal;
+  }
+
+  /* Mathematical n=3 Superellipse Squircle (n = 2^1.585 = 3) with graceful fallback */
+  .sq-n3 {
+    border-radius: 28%;
+  }
+  @supports (corner-shape: superellipse(1.585)) {
+    .sq-n3 {
+      border-radius: 50%;
+      corner-shape: superellipse(1.585);
+    }
+  }
+  .sq-pill {
+    border-radius: 14px;
+  }
+  @supports (corner-shape: superellipse(1.585)) {
+    .sq-pill {
+      border-radius: 18px;
+      corner-shape: superellipse(1.585);
+    }
+  }
+
+  button, input {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button:focus-visible, input:focus-visible, [contenteditable]:focus-visible, .deck-track:focus-visible {
+    outline: 2px solid var(--amethyst-hi);
+    outline-offset: 3px;
+  }
+
+  .vf { font-style: normal; letter-spacing: 0; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+  .micro {
+    font-size: 11px;
+    font-variation-settings: "wght" 600, "slnt" 0;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ===================================================================== */
+  /* TOP SWISS HUD BAR (ADAPTS AUTOMATICALLY TO ACTIVE SLIDE CHROMATICS)   */
+  /* ===================================================================== */
+  .hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--hud-h);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(18px, 2.5vw, 36px);
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+    transition: background-color 260ms var(--ease), color 260ms var(--ease), border-color 260ms var(--ease);
+  }
+  .deck[data-hud="light"] .hud {
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom-color: rgba(13, 10, 7, 0.14);
+  }
+
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 6px 4px;
+    min-height: 36px;
+  }
+  .hud-sep {
+    width: 1px;
+    height: 16px;
+    background: currentColor;
+    opacity: 0.24;
+  }
+  .hud-title {
+    font-size: 14px;
+    font-variation-settings: "wght" 700, "slnt" 0;
+    letter-spacing: 0.02em;
+  }
+
+  .hud-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hud-nav::-webkit-scrollbar { display: none; }
+
+  .hud-tab {
+    position: relative;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 7px 12px;
+    min-height: 34px;
+    cursor: pointer;
+    font-size: 12px;
+    font-variation-settings: "wght" 500, "slnt" 0;
+    letter-spacing: 0.04em;
+    opacity: 0.62;
+    transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    white-space: nowrap;
+  }
+  .hud-tab:hover { opacity: 1; }
+  .hud-tab[aria-current="true"] {
+    opacity: 1;
+    background: var(--amethyst);
+    color: var(--paper);
+    font-variation-settings: "wght" 700, "slnt" 0;
+  }
+  /* Non-color active affordance (WCAG 1.4.1): crisp bottom accent bar */
+  .hud-tab[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 2px;
+    height: 2px;
+    background: var(--paper);
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 24%, transparent);
+    gap: 2px;
+  }
+  .lang-btn {
+    background: transparent;
+    border: 0;
+    padding: 4px 10px;
+    min-width: 34px;
+    min-height: 26px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-variation-settings: "wght" 700, "slnt" 0;
+    cursor: pointer;
+    opacity: 0.58;
+    transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .lang-btn[aria-pressed="true"] {
+    opacity: 1;
+    background: var(--amethyst);
+    color: var(--paper);
+  }
+
+  .hud-counter {
+    font-size: 13px;
+    font-variation-settings: "wght" 700, "slnt" 0;
+    letter-spacing: 0.06em;
+    min-width: 52px;
+    text-align: right;
+  }
+
+  /* ===================================================================== */
+  /* FLOATING LEFT & RIGHT n=3 SUPERELLIPSE SQUIRCLE SLIDE CONTROLS        */
+  /* ===================================================================== */
+  .deck-controls {
+    position: fixed;
+    inset: var(--hud-h) 0 0 0;
+    pointer-events: none;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(12px, 1.5vw, 24px);
+  }
+
+  .nav-sq {
+    pointer-events: auto;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 1.5px solid rgba(244, 241, 234, 0.28);
+    background: rgba(13, 10, 7, 0.84);
+    color: var(--paper);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    touch-action: manipulation;
+    transition: transform 220ms var(--ease), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+  .deck[data-hud="light"] .nav-sq {
+    background: rgba(244, 241, 234, 0.90);
+    color: var(--ink);
+    border-color: rgba(13, 10, 7, 0.26);
+    box-shadow: 0 10px 28px rgba(13, 10, 7, 0.14);
+  }
+  .nav-sq:hover {
+    background: var(--amethyst);
+    color: var(--paper);
+    border-color: var(--amethyst);
+    transform: scale(1.07);
+  }
+  .nav-sq:active {
+    transform: scale(0.95);
+  }
+
+  /* Bottom thin continuous progress bar + crisp dot markers */
+  .deck-progress {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(144, 70, 207, 0.18);
+    z-index: 55;
+    pointer-events: none;
+  }
+  .deck-progress-fill {
+    height: 100%;
+    width: 14.2857%;
+    background: var(--amethyst);
+    transition: width 340ms var(--ease);
+  }
+
+  /* ===================================================================== */
+  /* HORIZONTAL SCROLL-SNAP SLIDE TRACK                                    */
+  /* ===================================================================== */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .deck-track {
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+  }
+  .deck-track::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-track { scroll-behavior: smooth; }
+  }
+
+  .slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100dvh;
+    padding-top: var(--hud-h);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 01 — COVER MONUMENT (MATCHES 01-cover.png + LIVE INTERACTIVE)   */
+  /* ===================================================================== */
+  .s1-top {
+    flex: 1.14;
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(14px, 2vh, 26px) var(--safe-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 0;
+  }
+  .s1-word-top {
+    font-size: clamp(72px, 16vw, 270px);
+    line-height: 0.88;
+    font-variation-settings: "wght" 900, "slnt" 0;
+    color: var(--paper);
+    outline: none;
+    white-space: nowrap;
+    max-width: 78%;
+    overflow: hidden;
+    text-overflow: clip;
+    transition: font-variation-settings 220ms var(--ease);
+  }
+  .s1-ladder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .s1-wbtn {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-size: clamp(22px, 3.2vw, 48px);
+    line-height: 0.92;
+    padding: 2px 6px;
+    color: rgba(244, 241, 234, 0.42);
+    transition: color 180ms ease, transform 180ms var(--ease);
+  }
+  .s1-wbtn:hover { color: var(--paper); transform: translateX(-4px); }
+  .s1-wbtn.active { color: var(--amethyst-hi); }
+
+  .s1-mid {
+    flex: 1.02;
+    background: var(--amethyst);
+    color: var(--ink);
+    padding: clamp(14px, 2vh, 24px) var(--safe-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 0;
+  }
+  .s1-slant-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--paper);
+    flex-shrink: 0;
+  }
+  .s1-slant-btn {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    font-size: clamp(40px, 5.2vw, 82px);
+    line-height: 0.88;
+    color: var(--paper);
+    font-variation-settings: "wght" 200;
+    font-style: italic;
+    transition: transform 200ms var(--ease);
+  }
+  .s1-slant-btn:hover { transform: scale(1.04); }
+  .s1-word-mid {
+    font-size: clamp(66px, 14.5vw, 248px);
+    line-height: 0.88;
+    font-variation-settings: "wght" 900;
+    font-style: italic;
+    color: var(--ink);
+    text-align: right;
+    outline: none;
+    white-space: nowrap;
+    max-width: 78%;
+    overflow: hidden;
+    transition: font-variation-settings 220ms var(--ease);
+  }
+
+  .s1-bot {
+    flex: 0.46;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 var(--safe-x);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 112px;
+  }
+  .s1-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(13, 10, 7, 0.16);
+    font-size: clamp(22px, 3vw, 44px);
+    line-height: 1;
+    overflow: hidden;
+  }
+  .s1-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 02 — DUAL-AXIS −12° DIAGONAL SPLIT (LIVE INTERACTIVE)           */
+  /* ===================================================================== */
+  .s2-wrap {
+    position: relative;
+    flex: 1;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .s2-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .s2-bar {
+    position: relative;
+    z-index: 4;
+    padding: 14px var(--safe-x) 10px var(--safe-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .s2-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .s2-input {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid rgba(13, 10, 7, 0.28);
+    padding: 7px 14px;
+    font-size: 14px;
+    font-variation-settings: "wght" 600, "slnt" 0;
+    width: 210px;
+  }
+  .chip {
+    background: rgba(13, 10, 7, 0.08);
+    color: var(--ink);
+    border: 1px solid rgba(13, 10, 7, 0.16);
+    padding: 7px 13px;
+    min-height: 32px;
+    font-size: 12px;
+    font-variation-settings: "wght" 600, "slnt" 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .chip:hover { border-color: var(--amethyst); color: var(--amethyst); }
+  .chip[aria-pressed="true"] {
+    background: var(--amethyst);
+    color: var(--paper);
+    border-color: var(--amethyst);
+  }
+  .chip-dark {
+    background: rgba(244, 241, 234, 0.10);
+    color: var(--paper);
+    border: 1px solid rgba(244, 241, 234, 0.22);
+  }
+  .chip-dark:hover { border-color: var(--amethyst-hi); color: var(--amethyst-hi); }
+
+  .s2-rows {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 4px var(--safe-x) 20px var(--safe-x);
+    min-height: 0;
+  }
+  .s2-row {
+    display: grid;
+    grid-template-columns: 92px 1fr 1fr;
+    align-items: baseline;
+    gap: 24px;
+    border-bottom: 1px solid rgba(144, 70, 207, 0.14);
+    padding: 2px 0;
+  }
+  .s2-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .s2-word-l {
+    font-size: clamp(28px, 4.6vh, 66px);
+    line-height: 1.02;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .s2-word-r {
+    font-size: clamp(28px, 4.6vh, 66px);
+    line-height: 1.02;
+    color: var(--paper);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: clamp(32px, 5vw, 90px);
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 03 — INTERACTIVE OPENTYPE LAB (MATCHES 05-opentype.png)         */
+  /* ===================================================================== */
+  .s3-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: 1.08fr 0.92fr;
+    min-height: 0;
+  }
+  .s3-cell {
+    position: relative;
+    padding: clamp(18px, 2.4vh, 30px) clamp(24px, 3vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .s3-c1 { background: var(--ink); color: var(--paper); padding-left: var(--safe-x); }
+  .s3-c2 { background: var(--amethyst); color: var(--paper); padding-right: var(--safe-x); }
+  .s3-c3 { background: var(--paper); color: var(--ink); border-right: 1px solid rgba(13, 10, 7, 0.16); padding-left: var(--safe-x); }
+  .s3-c4 { background: var(--paper); color: var(--ink); padding-right: var(--safe-x); }
+
+  .s3-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid currentColor;
+    border-bottom-color: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .ot-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    min-height: 32px;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    font-variation-settings: "wght" 700, "slnt" 0;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .ot-toggle[aria-pressed="true"] {
+    background: var(--amethyst);
+    border-color: var(--amethyst);
+    color: var(--paper);
+  }
+  .s3-c2 .ot-toggle[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .s3-ss01-word {
+    font-size: clamp(64px, 10.5vw, 178px);
+    line-height: 0.92;
+    font-variation-settings: "wght" 900, "slnt" 0;
+    outline: none;
+    white-space: nowrap;
+  }
+  .s3-amp-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex: 1;
+    min-height: 0;
+  }
+  .s3-amp-glyph {
+    font-size: clamp(120px, 21vh, 250px);
+    line-height: 0.85;
+  }
+  .s3-ledger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+  }
+  .s3-ledger-row {
+    display: grid;
+    grid-template-columns: 54px 44px 1fr;
+    align-items: center;
+    padding: 6px 14px;
+    border-bottom: 1px solid rgba(13, 10, 7, 0.14);
+  }
+  .s3-ledger-row.inv {
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 0;
+  }
+  .s3-ledger-num {
+    font-size: clamp(24px, 3.6vh, 44px);
+    line-height: 1.05;
+    text-align: right;
+  }
+  .s3-liga-big {
+    font-size: clamp(54px, 8.2vh, 112px);
+    line-height: 0.96;
+  }
+  .s3-curr-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(18px, 2.2vw, 28px);
+    letter-spacing: 0.22em;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 04 — LIVE TYPE PLAYGROUND & EDITORIAL SANDBOX                   */
+  /* ===================================================================== */
+  .s4-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.5vh, 30px) var(--safe-x) clamp(20px, 3vh, 36px) var(--safe-x);
+    background: var(--paper);
+    color: var(--ink);
+    transition: background-color 240ms var(--ease), color 240ms var(--ease);
+    min-height: 0;
+  }
+  .s4-wrap[data-surface="ink"] { background: var(--ink); color: var(--paper); }
+  .s4-wrap[data-surface="amethyst"] { background: var(--amethyst); color: var(--paper); }
+
+  .s4-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .s4-sliders {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .slider-ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 140px;
+  }
+  .slider-ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variation-settings: "wght" 600, "slnt" 0;
+    opacity: 0.78;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--amethyst);
+    border: 2px solid var(--paper);
+    border-radius: 4px;
+  }
+  .s4-wrap[data-surface="amethyst"] input[type="range"]::-webkit-slider-thumb {
+    background: var(--ink);
+  }
+
+  .s4-presets {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .s4-btn {
+    background: transparent;
+    color: inherit;
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+    padding: 6px 13px;
+    min-height: 32px;
+    font-size: 12px;
+    font-variation-settings: "wght" 600, "slnt" 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .s4-btn[aria-pressed="true"] {
+    background: var(--amethyst);
+    border-color: var(--amethyst);
+    color: var(--paper);
+  }
+  .s4-wrap[data-surface="amethyst"] .s4-btn[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .s4-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow-y: auto;
+    padding: 16px 0;
+    min-height: 0;
+  }
+  .s4-editor {
+    width: 100%;
+    outline: none;
+    font-size: 92px;
+    line-height: 1.06;
+    font-variation-settings: "wght" 700, "slnt" 0;
+    word-break: break-word;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 05 — PAN-EUROPEAN & ISTANBUL LIVE DIACRITICS WALL               */
+  /* ===================================================================== */
+  .s5-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ink);
+  }
+  .s5-bands {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .s5-band {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .s5-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--safe-x);
+    gap: 10px;
+    overflow: hidden;
+  }
+  .s5-word {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: clamp(18px, 3.2vw, 44px);
+    line-height: 1;
+    padding: 3px 6px;
+    white-space: nowrap;
+    transition: transform 160ms var(--ease), opacity 160ms ease;
+  }
+  .s5-word:hover, .s5-word.active {
+    transform: scale(1.08);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+  .s5-inspector {
+    height: 52px;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid rgba(13, 10, 7, 0.16);
+    padding: 0 var(--safe-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 06 — COMPLETE 526-GLYPH INTERACTIVE INSPECTOR                   */
+  /* ===================================================================== */
+  .s6-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.38fr 0.62fr;
+    min-height: 0;
+  }
+  .s6-left {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 28px 18px var(--safe-x);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+  .s6-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .s6-cat-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .s6-cells {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 4px;
+    align-content: start;
+    padding-right: 6px;
+    scrollbar-color: var(--amethyst) var(--ink-2);
+  }
+  .g-cell {
+    aspect-ratio: 1;
+    background: var(--ink-2);
+    border: 1px solid rgba(244, 241, 234, 0.08);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .g-cell:hover { border-color: var(--amethyst-hi); }
+  .g-cell.active {
+    background: var(--amethyst);
+    border-color: var(--amethyst);
+    color: var(--paper);
+  }
+
+  .s6-right {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 22px var(--safe-x) 22px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+  .s6-stage {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    border-top: 1px solid rgba(13, 10, 7, 0.14);
+    border-bottom: 1px solid rgba(13, 10, 7, 0.14);
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .s6-metric-box {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .s6-guide {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(144, 70, 207, 0.30);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding-right: 4px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--amethyst);
+    pointer-events: none;
+  }
+  .s6-big-glyph {
+    position: relative;
+    z-index: 2;
+    font-size: 200px;
+    line-height: 240px;
+    height: 240px;
+    color: var(--ink);
+  }
+  .s6-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+    margin-bottom: 14px;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 07 — 6-PLATE SPECIMEN GALLERY & COLOPHON                        */
+  /* ===================================================================== */
+  .s7-wrap {
+    flex: 1;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 18px var(--safe-x) 18px var(--safe-x);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 0;
+  }
+  .s7-gallery {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: center;
+    gap: 16px;
+    min-height: 0;
+  }
+  .plate-card {
+    position: relative;
+    width: 100%;
+    background: var(--ink);
+    border: 1px solid rgba(13, 10, 7, 0.18);
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 220ms var(--ease), border-color 180ms ease;
+  }
+  .plate-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--amethyst);
+  }
+  .plate-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    display: block;
+    background: var(--ink);
+  }
+  .plate-cap {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-variation-settings: "wght" 600, "slnt" 0;
+    border-top: 1px solid rgba(244, 241, 234, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .s7-colophon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(13, 10, 7, 0.16);
+    flex-wrap: wrap;
+  }
+
+  /* ===================================================================== */
+  /* SLIDE 08 — FULL-SCREEN MOZOLE × SIGNATURE CLOSER                      */
+  /* ===================================================================== */
+  .s8-wrap {
+    flex: 1;
+    background: var(--ink);
+    color: var(--amethyst);
+    padding: 0 var(--safe-x);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  .s8-lockup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(28px, 4.4vw, 72px);
+    width: 100%;
+    max-width: 1480px;
+  }
+  .s8-mozole {
+    width: clamp(190px, 31vw, 520px);
+    height: auto;
+    display: block;
+    flex-shrink: 0;
+    transform: translateY(6px);
+  }
+  .s8-cross {
+    font-size: clamp(32px, 4.6vw, 76px);
+    line-height: 1;
+    font-variation-settings: "wght" 300, "slnt" 0;
+    color: var(--amethyst);
+    flex-shrink: 0;
+    transform: translateY(4px);
+    user-select: none;
+  }
+  .s8-sig {
+    width: clamp(240px, 41vw, 700px);
+    height: auto;
+    display: block;
+    color: var(--amethyst);
+    flex-shrink: 0;
+    transform: translateY(-4px);
+  }
+
+  /* ===================================================================== */
+  /* NATIVE LIGHTBOX DIALOG (closedby="any" + n=3 SQUIRCLE CONTROLS)       */
+  /* ===================================================================== */
+  dialog.lightbox {
+    margin: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 92vw;
+    max-height: 90dvh;
+    overflow: visible;
+    color: var(--paper);
+  }
+  dialog.lightbox::backdrop {
+    background: rgba(13, 10, 7, 0.90);
+    backdrop-filter: blur(8px);
+  }
+  .lb-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .lb-img {
+    max-width: 86vw;
+    max-height: 78dvh;
+    display: block;
+    border: 1px solid rgba(244, 241, 234, 0.18);
+  }
+  .lb-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lb-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .lb-btn {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: rgba(244, 241, 234, 0.12);
+    border: 1px solid rgba(244, 241, 234, 0.28);
+    color: var(--paper);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .lb-btn:hover { background: var(--amethyst); border-color: var(--amethyst); }
+
+  /* Responsive refinement for narrower screens */
+  @media (max-width: 980px) {
+    :root { --safe-x: 56px; }
+    .hud-nav { display: none; }
+    .nav-sq { width: 44px; height: 44px; }
+    .s3-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
+    .s3-c1, .s3-c2, .s3-c3, .s3-c4 { padding: 12px var(--safe-x); border-right: 0; }
+    .s6-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 220px; }
+    .s7-gallery { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
+    .s2-row { grid-template-columns: 64px 1fr 1fr; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<section class="deck" id="deck" data-hud="dark" aria-roledescription="carousel" aria-label="Mozole Grotesk Interactive Specimen">
+
+  <!-- TOP SWISS HUD -->
+  <header class="hud">
+    <button type="button" class="hud-brand" id="brandHome" aria-label="Mozole Grotesk — Slide 1">
+      <svg class="brand-lockup" viewBox="0 38 3281 414" width="143" height="18" aria-label="Mozole Studio" role="img">
+    <path class="brand-text" d="M15.468 160.92L14.917 160.92L14.084 160.924L13.104 160.938L12.025 160.977L10.879 161.056L9.695 161.193L8.498 161.407L7.315 161.715L6.17 162.133L5.087 162.669L4.088 163.329L3.191 164.111L2.409 165.008L1.749 166.007L1.213 167.09L0.795 168.235L0.487 169.418L0.273 170.615L0.136 171.799L0.057 172.945L0.018 174.024L0.004 175.004L0 175.837L0 176.388L0 233.983L1.207 233.984L3.033 233.991L5.181 234.025L7.547 234.113L10.057 234.293L12.653 234.606L15.276 235.095L17.869 235.799L20.379 236.752L22.752 237.976L24.941 239.483L26.907 241.269L28.622 243.318L30.068 245.598L31.243 248.07L32.158 250.685L32.834 253.387L33.303 256.119L33.603 258.823L33.776 261.439L33.861 263.903L33.893 266.141L33.9 268.043L33.901 269.301L33.901 160.92ZM1356.413 38L1355.862 38L1355.029 38.004L1354.049 38.018L1352.97 38.057L1351.824 38.136L1350.64 38.273L1349.443 38.487L1348.26 38.795L1347.115 39.213L1346.032 39.749L1345.033 40.409L1344.136 41.191L1343.354 42.088L1342.694 43.087L1342.158 44.17L1341.74 45.315L1341.432 46.498L1341.218 47.695L1341.081 48.879L1341.002 50.025L1340.963 51.104L1340.949 52.084L1340.945 52.917L1340.945 53.468L1340.945 111.063L1342.152 111.064L1343.978 111.071L1346.126 111.105L1348.492 111.193L1351.002 111.373L1353.598 111.686L1356.221 112.175L1358.814 112.879L1361.324 113.832L1363.697 115.056L1365.886 116.563L1367.852 118.349L1369.567 120.398L1371.013 122.678L1372.188 125.15L1373.103 127.765L1373.779 130.467L1374.248 133.199L1374.548 135.903L1374.721 138.519L1374.806 140.983L1374.838 143.221L1374.845 145.123L1374.846 146.381L1374.846 38ZM402.682 153.437C355.963 153.437 322.951 177.106 307.989 208.274C296.148 175.867 270.617 153.437 221.404 153.437C179.656 153.437 149.748 177.733 134.803 208.274L134.803 160.92L33.901 160.92L33.901 269.301L33.901 270.193L33.901 285.962L33.901 290.086L33.901 446.287L134.803 446.287L134.803 302.356C134.803 260.6 146.644 233.181 179.656 233.181C210.191 233.181 217.673 253.135 217.673 291.141L217.673 446.287L318.592 446.287L318.592 302.356C318.592 260.6 329.805 233.181 363.427 233.181C393.963 233.181 400.816 253.135 400.816 291.141L400.816 446.287L501.735 446.287L501.735 264.35C501.735 206.408 479.309 153.437 402.682 153.437ZM658.938 147.72C567.987 147.72 515.735 210.519 515.735 299.86C515.735 389.849 567.987 452 658.938 452C749.267 452 802.142 389.849 802.142 299.86C802.142 210.519 749.267 147.72 658.938 147.72ZM658.938 373.017C623.43 373.017 616.711 343.236 616.711 299.86C616.711 256.485 623.43 226.703 658.938 226.703C693.824 226.703 701.167 256.485 701.167 299.86C701.167 343.236 693.824 373.017 658.938 373.017ZM1064.618 212.873L1064.618 160.912L811.142 160.912L811.143 232.956L951.266 232.956L825.824 357.345C816.448 366.253 811.143 378.602 811.143 391.514L811.143 446.283L1064.617 446.283L1064.617 369.1L922.823 369.1L1050.014 246.969C1059.343 238.065 1064.618 225.749 1064.618 212.873ZM1216.821 147.72C1125.87 147.72 1073.618 210.519 1073.618 299.86C1073.618 389.849 1125.87 452 1216.821 452C1307.151 452 1360.025 389.849 1360.025 299.86C1360.025 210.519 1307.151 147.72 1216.821 147.72ZM1216.821 373.017C1181.313 373.017 1174.594 343.236 1174.594 299.86C1174.594 256.485 1181.313 226.703 1216.821 226.703C1251.707 226.703 1259.05 256.485 1259.05 299.86C1259.05 343.236 1251.707 373.017 1216.821 373.017ZM1374.846 38L1374.846 446.287L1476.045 446.287L1476.045 38L1374.846 38ZM1776 292.092C1776 213.755 1726.787 147.72 1633.966 147.72C1547.375 147.72 1491.045 213.629 1491.045 304.913C1491.045 388.288 1545.299 452 1635.212 452C1715.373 452 1759.804 415.098 1774.131 349.063L1693.147 341.294C1681.921 367.441 1661.799 373.665 1638.949 373.665C1610.474 373.665 1583.506 356.832 1581.015 321.225L1776 321.225ZM1582.261 270.728C1585.998 243.536 1600.327 222.82 1632.719 222.82C1662.622 222.82 1678.818 244.831 1680.065 270.728Z" fill="currentColor"/>
+    <g transform="translate(1812, 351.287) scale(0.098140)"><path d="M968 0L968 968L265.194 968L265.194 847.821L265.19 837.984L265.131 823.105L264.878 805.596L264.215 786.32L262.865 765.858L260.516 744.706L256.847 723.332L251.559 702.195L244.405 681.743L235.211 662.404L223.897 644.563L210.485 628.539L195.103 614.566L177.978 602.779L159.415 593.2L139.784 585.747L119.494 580.239L98.978 576.416L78.675 573.969L59.034 572.562L40.531 571.872L23.725 571.609L9.443 571.547L0 571.543L0 121L0.002 116.691L0.029 110.175L0.144 102.507L0.447 94.064L1.062 85.103L2.134 75.839L3.809 66.478L6.221 57.221L9.485 48.264L13.68 39.794L18.843 31.98L24.962 24.962L31.98 18.843L39.794 13.68L48.264 9.485L57.221 6.221L66.478 3.809L75.839 2.134L85.103 1.062L94.064 0.447L102.507 0.144L110.175 0.029L116.691 0.002L121 0Z" fill="#9046CF"/></g>
+    <path class="brand-text" d="M2175 236C2170 177 2127 147.72 2064 147.72C1998 147.72 1955.5 179.5 1955.5 230.5C1955.5 283 1997 307 2063 320.5C2106 329 2122.5 340 2122.5 363C2122.5 388.5 2099.5 401.5 2065 401.5C2028.5 401.5 2008.5 387.5 2004.5 355.5L1945 360.5C1949.5 419 1994.5 452 2065 452C2137 452 2185 417 2185 360.5C2185 305.5 2141 281.5 2071 268C2030 259.5 2014.5 248 2014.5 229C2014.5 207.5 2034 196.5 2064 196.5C2095.5 196.5 2112 208.5 2116 240L2175 236ZM2223 81L2223 160.92L2189 160.92L2189 211.42L2223 211.42L2223 374C2223 428 2250 452 2307 452L2333 452L2333 401.5L2319 401.5C2292.5 401.5 2283 392 2283 367L2283 211.42L2331 211.42L2331 160.92L2283 160.92L2283 81ZM2347 160.92L2347 347C2347 413 2383 452 2453 452C2496 452 2536 431 2536 406L2536 446.287L2596 446.287L2596 160.92L2536 160.92L2536 337C2536 380 2512 401.5 2466 401.5C2428 401.5 2407 378 2407 336L2407 160.92ZM2886 38L2826 38L2826 188C2826 164 2784 147.72 2740 147.72C2665 147.72 2623 206 2623 299.86C2623 394 2665 452 2740 452C2784 452 2826 436 2826 412L2826 446.287L2886 446.287ZM2754.5 198.22C2799.5 198.22 2826 236 2826 299.86C2826 364 2799.5 401.5 2754.5 401.5C2709.5 401.5 2683 364 2683 299.86C2683 236 2709.5 198.22 2754.5 198.22ZM2928 160.92L2928 446.287L2988 446.287L2988 160.92ZM2958 57L2963.897 57.076L2967.338 57.305L2970.184 57.685L2972.672 58.219L2974.895 58.904L2976.899 59.743L2978.71 60.736L2980.344 61.884L2981.811 63.189L2983.116 64.656L2984.264 66.29L2985.257 68.101L2986.096 70.105L2986.781 72.328L2987.315 74.816L2987.695 77.662L2987.924 81.103L2988 87L2988 87L2987.924 92.897L2987.695 96.338L2987.315 99.184L2986.781 101.672L2986.096 103.895L2985.257 105.899L2984.264 107.71L2983.116 109.344L2981.811 110.811L2980.344 112.116L2978.71 113.264L2976.899 114.257L2974.895 115.096L2972.672 115.781L2970.184 116.315L2967.338 116.695L2963.897 116.924L2958 117L2958 117L2952.103 116.924L2948.662 116.695L2945.816 116.315L2943.328 115.781L2941.105 115.096L2939.101 114.257L2937.29 113.264L2935.656 112.116L2934.189 110.811L2932.884 109.344L2931.736 107.71L2930.743 105.899L2929.904 103.895L2929.219 101.672L2928.685 99.184L2928.305 96.338L2928.076 92.897L2928 87L2928 87L2928.076 81.103L2928.305 77.662L2928.685 74.816L2929.219 72.328L2929.904 70.105L2930.743 68.101L2931.736 66.29L2932.884 64.656L2934.189 63.189L2935.656 61.884L2937.29 60.736L2939.101 59.743L2941.105 58.904L2943.328 58.219L2945.816 57.685L2948.662 57.305L2952.103 57.076L2958 57ZM3147 147.72C3062.848 147.72 3013 210.25 3013 299.86C3013 389.47 3062.848 452 3147 452C3231.152 452 3281 389.47 3281 299.86C3281 210.25 3231.152 147.72 3147 147.72ZM3147 401.5C3104.45 401.5 3073 358.303 3073 299.86C3073 241.417 3104.45 198.22 3147 198.22C3189.55 198.22 3221 241.417 3221 299.86C3221 358.303 3189.55 401.5 3147 401.5Z" fill="currentColor"/>
+  </svg>
+      <span class="hud-sep" aria-hidden="true"></span>
+      <span class="hud-title">Grotesk</span>
+    </button>
+
+    <nav class="hud-nav" id="slideNav" aria-label="Specimen slides"></nav>
+
+    <div class="hud-right">
+      <div class="lang-switch sq-pill" role="group" aria-label="Language">
+        <button type="button" class="lang-btn sq-pill" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn sq-pill" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <div class="hud-counter tnum" id="slideCounter">01 / 08</div>
+    </div>
+  </header>
+
+  <!-- FLOATING LEFT & RIGHT n=3 SUPERELLIPSE SQUIRCLE BUTTONS -->
+  <div class="deck-controls">
+    <button type="button" class="nav-sq sq-n3" id="prevBtn" data-direction="previous" aria-label="Previous slide">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+    </button>
+    <button type="button" class="nav-sq sq-n3" id="nextBtn" data-direction="next" aria-label="Next slide">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- HORIZONTAL SLIDE TRACK -->
+  <div class="deck-track" id="track" tabindex="0" role="group" aria-label="Slides">
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 01 — COVER MONUMENT (LIVE EDITABLE + WEIGHT/SLANT)         -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="dark" data-title-tr="Kapak" data-title-en="Cover" role="group" aria-roledescription="slide" aria-label="1 / 8">
+      <div class="s1-top">
+        <div class="vf s1-word-top" id="s1TopWord" contenteditable="true" spellcheck="false" aria-label="Editable cover headline">Mozole</div>
+        <div class="s1-ladder" role="group" aria-label="Weight presets">
+          <button type="button" class="vf tnum s1-wbtn" data-w="200" style="font-variation-settings:'wght' 200,'slnt' 0">200</button>
+          <button type="button" class="vf tnum s1-wbtn" data-w="400" style="font-variation-settings:'wght' 400,'slnt' 0">400</button>
+          <button type="button" class="vf tnum s1-wbtn" data-w="700" style="font-variation-settings:'wght' 700,'slnt' 0">700</button>
+          <button type="button" class="vf tnum s1-wbtn active" data-w="900" style="font-variation-settings:'wght' 900,'slnt' 0">900</button>
+        </div>
+      </div>
+
+      <div class="s1-mid">
+        <div class="s1-slant-box">
+          <div>
+            <div class="micro" data-tr="EĞİM EKSENİ · TIKLA" data-en="OBLIQUE AXIS · CLICK">OBLIQUE AXIS · CLICK</div>
+            <button type="button" class="vf tnum s1-slant-btn" id="s1SlantToggle" aria-label="Toggle 0 and -12 oblique">−12°</button>
+          </div>
+          <div>
+            <div class="vf tnum" style="font-size:18px; font-variation-settings:'wght' 700;" data-tr="16 Stil · 528 Glif" data-en="16 Styles · 528 Glyphs">16 Styles · 528 Glyphs</div>
+            <div class="vf" style="font-size:13px; opacity:0.82; font-variation-settings:'wght' 300,'slnt' 0;" data-tr="Metne tıkla ve doğrudan yaz" data-en="Click any headline to type live">Click any headline to type live</div>
+          </div>
+        </div>
+        <div class="vf s1-word-mid" id="s1MidWord" contenteditable="true" spellcheck="false" aria-label="Editable oblique headline">Grotesk</div>
+      </div>
+
+      <div class="s1-bot">
+        <div class="s1-ribbon">
+          <span class="vf" style="font-variation-settings:'wght' 900">ÇĞİÖŞÜ</span>
+          <span class="vf" style="color:var(--amethyst); font-variation-settings:'wght' 300; font-style:italic">ȘȚĂ</span>
+          <span class="vf" style="font-variation-settings:'wght' 700">ŁÓDŹ</span>
+          <span class="vf" style="color:var(--amethyst); font-variation-settings:'wght' 800; font-style:italic">ÆØẞ</span>
+          <span class="vf" style="font-variation-settings:'wght' 300">₺ € £ $</span>
+          <span class="vf" style="font-variation-settings:'wght' 900; font-feature-settings:'ss02' 1">&amp;</span>
+          <span class="vf tnum" style="color:var(--amethyst); font-variation-settings:'wght' 200; font-style:italic">0123456789</span>
+        </div>
+        <div class="s1-foot">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <svg class="brand-lockup" viewBox="0 38 3281 414" width="143" height="18" aria-label="Mozole Studio" role="img">
+    <path class="brand-text" d="M15.468 160.92L14.917 160.92L14.084 160.924L13.104 160.938L12.025 160.977L10.879 161.056L9.695 161.193L8.498 161.407L7.315 161.715L6.17 162.133L5.087 162.669L4.088 163.329L3.191 164.111L2.409 165.008L1.749 166.007L1.213 167.09L0.795 168.235L0.487 169.418L0.273 170.615L0.136 171.799L0.057 172.945L0.018 174.024L0.004 175.004L0 175.837L0 176.388L0 233.983L1.207 233.984L3.033 233.991L5.181 234.025L7.547 234.113L10.057 234.293L12.653 234.606L15.276 235.095L17.869 235.799L20.379 236.752L22.752 237.976L24.941 239.483L26.907 241.269L28.622 243.318L30.068 245.598L31.243 248.07L32.158 250.685L32.834 253.387L33.303 256.119L33.603 258.823L33.776 261.439L33.861 263.903L33.893 266.141L33.9 268.043L33.901 269.301L33.901 160.92ZM1356.413 38L1355.862 38L1355.029 38.004L1354.049 38.018L1352.97 38.057L1351.824 38.136L1350.64 38.273L1349.443 38.487L1348.26 38.795L1347.115 39.213L1346.032 39.749L1345.033 40.409L1344.136 41.191L1343.354 42.088L1342.694 43.087L1342.158 44.17L1341.74 45.315L1341.432 46.498L1341.218 47.695L1341.081 48.879L1341.002 50.025L1340.963 51.104L1340.949 52.084L1340.945 52.917L1340.945 53.468L1340.945 111.063L1342.152 111.064L1343.978 111.071L1346.126 111.105L1348.492 111.193L1351.002 111.373L1353.598 111.686L1356.221 112.175L1358.814 112.879L1361.324 113.832L1363.697 115.056L1365.886 116.563L1367.852 118.349L1369.567 120.398L1371.013 122.678L1372.188 125.15L1373.103 127.765L1373.779 130.467L1374.248 133.199L1374.548 135.903L1374.721 138.519L1374.806 140.983L1374.838 143.221L1374.845 145.123L1374.846 146.381L1374.846 38ZM402.682 153.437C355.963 153.437 322.951 177.106 307.989 208.274C296.148 175.867 270.617 153.437 221.404 153.437C179.656 153.437 149.748 177.733 134.803 208.274L134.803 160.92L33.901 160.92L33.901 269.301L33.901 270.193L33.901 285.962L33.901 290.086L33.901 446.287L134.803 446.287L134.803 302.356C134.803 260.6 146.644 233.181 179.656 233.181C210.191 233.181 217.673 253.135 217.673 291.141L217.673 446.287L318.592 446.287L318.592 302.356C318.592 260.6 329.805 233.181 363.427 233.181C393.963 233.181 400.816 253.135 400.816 291.141L400.816 446.287L501.735 446.287L501.735 264.35C501.735 206.408 479.309 153.437 402.682 153.437ZM658.938 147.72C567.987 147.72 515.735 210.519 515.735 299.86C515.735 389.849 567.987 452 658.938 452C749.267 452 802.142 389.849 802.142 299.86C802.142 210.519 749.267 147.72 658.938 147.72ZM658.938 373.017C623.43 373.017 616.711 343.236 616.711 299.86C616.711 256.485 623.43 226.703 658.938 226.703C693.824 226.703 701.167 256.485 701.167 299.86C701.167 343.236 693.824 373.017 658.938 373.017ZM1064.618 212.873L1064.618 160.912L811.142 160.912L811.143 232.956L951.266 232.956L825.824 357.345C816.448 366.253 811.143 378.602 811.143 391.514L811.143 446.283L1064.617 446.283L1064.617 369.1L922.823 369.1L1050.014 246.969C1059.343 238.065 1064.618 225.749 1064.618 212.873ZM1216.821 147.72C1125.87 147.72 1073.618 210.519 1073.618 299.86C1073.618 389.849 1125.87 452 1216.821 452C1307.151 452 1360.025 389.849 1360.025 299.86C1360.025 210.519 1307.151 147.72 1216.821 147.72ZM1216.821 373.017C1181.313 373.017 1174.594 343.236 1174.594 299.86C1174.594 256.485 1181.313 226.703 1216.821 226.703C1251.707 226.703 1259.05 256.485 1259.05 299.86C1259.05 343.236 1251.707 373.017 1216.821 373.017ZM1374.846 38L1374.846 446.287L1476.045 446.287L1476.045 38L1374.846 38ZM1776 292.092C1776 213.755 1726.787 147.72 1633.966 147.72C1547.375 147.72 1491.045 213.629 1491.045 304.913C1491.045 388.288 1545.299 452 1635.212 452C1715.373 452 1759.804 415.098 1774.131 349.063L1693.147 341.294C1681.921 367.441 1661.799 373.665 1638.949 373.665C1610.474 373.665 1583.506 356.832 1581.015 321.225L1776 321.225ZM1582.261 270.728C1585.998 243.536 1600.327 222.82 1632.719 222.82C1662.622 222.82 1678.818 244.831 1680.065 270.728Z" fill="currentColor"/>
+    <g transform="translate(1812, 351.287) scale(0.098140)"><path d="M968 0L968 968L265.194 968L265.194 847.821L265.19 837.984L265.131 823.105L264.878 805.596L264.215 786.32L262.865 765.858L260.516 744.706L256.847 723.332L251.559 702.195L244.405 681.743L235.211 662.404L223.897 644.563L210.485 628.539L195.103 614.566L177.978 602.779L159.415 593.2L139.784 585.747L119.494 580.239L98.978 576.416L78.675 573.969L59.034 572.562L40.531 571.872L23.725 571.609L9.443 571.547L0 571.543L0 121L0.002 116.691L0.029 110.175L0.144 102.507L0.447 94.064L1.062 85.103L2.134 75.839L3.809 66.478L6.221 57.221L9.485 48.264L13.68 39.794L18.843 31.98L24.962 24.962L31.98 18.843L39.794 13.68L48.264 9.485L57.221 6.221L66.478 3.809L75.839 2.134L85.103 1.062L94.064 0.447L102.507 0.144L110.175 0.029L116.691 0.002L121 0Z" fill="#9046CF"/></g>
+    <path class="brand-text" d="M2175 236C2170 177 2127 147.72 2064 147.72C1998 147.72 1955.5 179.5 1955.5 230.5C1955.5 283 1997 307 2063 320.5C2106 329 2122.5 340 2122.5 363C2122.5 388.5 2099.5 401.5 2065 401.5C2028.5 401.5 2008.5 387.5 2004.5 355.5L1945 360.5C1949.5 419 1994.5 452 2065 452C2137 452 2185 417 2185 360.5C2185 305.5 2141 281.5 2071 268C2030 259.5 2014.5 248 2014.5 229C2014.5 207.5 2034 196.5 2064 196.5C2095.5 196.5 2112 208.5 2116 240L2175 236ZM2223 81L2223 160.92L2189 160.92L2189 211.42L2223 211.42L2223 374C2223 428 2250 452 2307 452L2333 452L2333 401.5L2319 401.5C2292.5 401.5 2283 392 2283 367L2283 211.42L2331 211.42L2331 160.92L2283 160.92L2283 81ZM2347 160.92L2347 347C2347 413 2383 452 2453 452C2496 452 2536 431 2536 406L2536 446.287L2596 446.287L2596 160.92L2536 160.92L2536 337C2536 380 2512 401.5 2466 401.5C2428 401.5 2407 378 2407 336L2407 160.92ZM2886 38L2826 38L2826 188C2826 164 2784 147.72 2740 147.72C2665 147.72 2623 206 2623 299.86C2623 394 2665 452 2740 452C2784 452 2826 436 2826 412L2826 446.287L2886 446.287ZM2754.5 198.22C2799.5 198.22 2826 236 2826 299.86C2826 364 2799.5 401.5 2754.5 401.5C2709.5 401.5 2683 364 2683 299.86C2683 236 2709.5 198.22 2754.5 198.22ZM2928 160.92L2928 446.287L2988 446.287L2988 160.92ZM2958 57L2963.897 57.076L2967.338 57.305L2970.184 57.685L2972.672 58.219L2974.895 58.904L2976.899 59.743L2978.71 60.736L2980.344 61.884L2981.811 63.189L2983.116 64.656L2984.264 66.29L2985.257 68.101L2986.096 70.105L2986.781 72.328L2987.315 74.816L2987.695 77.662L2987.924 81.103L2988 87L2988 87L2987.924 92.897L2987.695 96.338L2987.315 99.184L2986.781 101.672L2986.096 103.895L2985.257 105.899L2984.264 107.71L2983.116 109.344L2981.811 110.811L2980.344 112.116L2978.71 113.264L2976.899 114.257L2974.895 115.096L2972.672 115.781L2970.184 116.315L2967.338 116.695L2963.897 116.924L2958 117L2958 117L2952.103 116.924L2948.662 116.695L2945.816 116.315L2943.328 115.781L2941.105 115.096L2939.101 114.257L2937.29 113.264L2935.656 112.116L2934.189 110.811L2932.884 109.344L2931.736 107.71L2930.743 105.899L2929.904 103.895L2929.219 101.672L2928.685 99.184L2928.305 96.338L2928.076 92.897L2928 87L2928 87L2928.076 81.103L2928.305 77.662L2928.685 74.816L2929.219 72.328L2929.904 70.105L2930.743 68.101L2931.736 66.29L2932.884 64.656L2934.189 63.189L2935.656 61.884L2937.29 60.736L2939.101 59.743L2941.105 58.904L2943.328 58.219L2945.816 57.685L2948.662 57.305L2952.103 57.076L2958 57ZM3147 147.72C3062.848 147.72 3013 210.25 3013 299.86C3013 389.47 3062.848 452 3147 452C3231.152 452 3281 389.47 3281 299.86C3281 210.25 3231.152 147.72 3147 147.72ZM3147 401.5C3104.45 401.5 3073 358.303 3073 299.86C3073 241.417 3104.45 198.22 3147 198.22C3189.55 198.22 3221 241.417 3221 299.86C3221 358.303 3189.55 401.5 3147 401.5Z" fill="currentColor"/>
+  </svg>
+            <span class="vf" style="font-size:14px; opacity:0.68; font-variation-settings:'wght' 400,'slnt' 0">Fatih Alper Karaduman · Istanbul</span>
+          </div>
+          <div class="micro" style="color:var(--amethyst);" data-tr="YATAY KAYDIRMA VEYA ← → TUŞLARI" data-en="HORIZONTAL SWIPE OR ← → KEYS">HORIZONTAL SWIPE OR ← → KEYS</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 02 — DUAL-AXIS −12° DIAGONAL SPLIT (LIVE 8 WEIGHTS)        -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="light" data-title-tr="Eksenler" data-title-en="Axes" role="group" aria-roledescription="slide" aria-label="2 / 8">
+      <div class="s2-wrap">
+        <svg class="s2-bg-svg" viewBox="0 0 1800 1000" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="1030,0 1800,0 1800,1000 818,1000" fill="#0D0A07"/>
+          <polygon points="1030,0 1044,0 832,1000 818,1000" fill="#9046CF"/>
+        </svg>
+
+        <div class="s2-bar">
+          <div class="s2-input-group">
+            <input type="text" class="s2-input sq-pill" id="s2WordInput" value="Typografie" maxlength="20" aria-label="Live axis specimen word"/>
+            <button type="button" class="chip sq-pill" data-s2="Typografie">Typografie</button>
+            <button type="button" class="chip sq-pill" data-s2="İstanbul">İstanbul</button>
+            <button type="button" class="chip sq-pill" data-s2="Sighișoara">Sighișoara</button>
+            <button type="button" class="chip sq-pill" data-s2="København">København</button>
+            <button type="button" class="chip sq-pill" id="s2Ss01" aria-pressed="false">ss01</button>
+          </div>
+          <div class="micro" style="color:var(--amethyst-hi);" data-tr="0° DİK ↔ −12° EĞİK" data-en="0° UPRIGHT ↔ −12° OBLIQUE">0° DİK ↔ −12° EĞİK</div>
+        </div>
+
+        <div class="s2-rows" id="s2Rows"></div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 03 — INTERACTIVE OPENTYPE LAB                              -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="dark" data-title-tr="OpenType" data-title-en="OpenType" role="group" aria-roledescription="slide" aria-label="3 / 8">
+      <div class="s3-grid">
+        <!-- SS01 SPURLESS -->
+        <div class="s3-cell s3-c1">
+          <div class="s3-head">
+            <span class="micro"><span style="color:var(--amethyst-hi)">SS01</span> &nbsp; <span data-tr="MAHMUZSUZ ALTERNATİFLER" data-en="SPURLESS ALTERNATES">MAHMUZSUZ ALTERNATİFLER</span></span>
+            <button type="button" class="ot-toggle sq-pill" id="otSs01Btn" aria-pressed="true">SS01 · ON</button>
+          </div>
+          <div>
+            <div class="vf s3-ss01-word" id="otSs01Word" contenteditable="true" spellcheck="false" style="font-feature-settings:'ss01' 1; color:var(--amethyst-hi);">minare</div>
+            <div class="vf" id="otSs01Chars" style="font-size:clamp(18px,2.2vw,28px); margin-top:8px; color:rgba(244,241,234,0.72); font-feature-settings:'ss01' 1;">l · m · n · r · ŋ · ł</div>
+          </div>
+          <div class="micro" style="opacity:0.58" data-tr="DÜZENLEMEK İÇİN KELİMEYE TIKLA" data-en="CLICK WORD TO EDIT LIVE">DÜZENLEMEK İÇİN KELİMEYE TIKLA</div>
+        </div>
+
+        <!-- SS02 AMPERSAND -->
+        <div class="s3-cell s3-c2">
+          <div class="s3-head">
+            <span class="micro">SS02 &nbsp; AMPERSAND</span>
+            <button type="button" class="ot-toggle sq-pill" id="otSs02Btn" aria-pressed="true">SS02 · ON</button>
+          </div>
+          <div class="s3-amp-stage">
+            <div class="vf s3-amp-glyph" id="otAmpLight" style="color:var(--paper); font-variation-settings:'wght' 200,'slnt' 0; font-feature-settings:'ss02' 1;">&amp;</div>
+            <div class="vf s3-amp-glyph" id="otAmpBlack" style="color:var(--ink); font-variation-settings:'wght' 900,'slnt' 0; font-feature-settings:'ss02' 1;">&amp;</div>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span class="micro" style="opacity:0.84">200 EXTRALIGHT</span>
+            <span class="micro" style="color:var(--ink);">900 BLACK</span>
+          </div>
+        </div>
+
+        <!-- TNUM TABULAR FIGURES -->
+        <div class="s3-cell s3-c3">
+          <div class="s3-head">
+            <span class="micro"><span style="color:var(--amethyst)">TNUM</span> &nbsp; <span data-tr="TABLO RAKAMLARI" data-en="TABULAR FIGURES">TABLO RAKAMLARI</span></span>
+            <button type="button" class="ot-toggle sq-pill" id="otTnumBtn" aria-pressed="true">TNUM · ON</button>
+          </div>
+          <div class="s3-ledger" id="otLedger">
+            <div class="s3-ledger-row"><span class="micro" style="opacity:0.55">TRY</span><span class="vf" style="font-size:28px; color:var(--amethyst)">₺</span><span class="vf s3-ledger-num" style="font-variation-settings:'wght' 200,'slnt' 0">14.970,00</span></div>
+            <div class="s3-ledger-row"><span class="micro" style="opacity:0.55">EUR</span><span class="vf" style="font-size:28px; color:var(--amethyst)">€</span><span class="vf s3-ledger-num" style="font-variation-settings:'wght' 400,'slnt' 0">28.410,50</span></div>
+            <div class="s3-ledger-row"><span class="micro" style="opacity:0.55">GBP</span><span class="vf" style="font-size:28px; color:var(--amethyst)">£</span><span class="vf s3-ledger-num" style="font-variation-settings:'wght' 600,'slnt' 0">09.111,00</span></div>
+            <div class="s3-ledger-row inv"><span class="micro" style="opacity:0.62">USD</span><span class="vf" style="font-size:28px; color:var(--amethyst-hi)">$</span><span class="vf s3-ledger-num" style="font-variation-settings:'wght' 900,'slnt' 0">88.202,60</span></div>
+          </div>
+        </div>
+
+        <!-- LIGA LIGATURES & CURRENCIES -->
+        <div class="s3-cell s3-c4">
+          <div class="s3-head">
+            <span class="micro"><span style="color:var(--amethyst)">LIGA</span> &nbsp; <span data-tr="BİLEŞİK HARFLER" data-en="STANDARD LIGATURES">BİLEŞİK HARFLER</span></span>
+            <button type="button" class="ot-toggle sq-pill" id="otLigaBtn" aria-pressed="true">LIGA · ON</button>
+          </div>
+          <div id="otLigaStage" style="font-feature-settings:'liga' 1;">
+            <div class="vf s3-liga-big" style="color:var(--ink); font-variation-settings:'wght' 900">ff fi fl</div>
+            <div class="vf s3-liga-big" style="color:var(--amethyst); font-variation-settings:'wght' 300; font-style:italic">ffi ffl</div>
+          </div>
+          <div class="s3-curr-bar">
+            <span>₺ € £ $ ¥ ₽ ₼ ₿</span>
+            <span class="micro tnum" style="color:var(--amethyst-hi); letter-spacing:0.1em">24</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 04 — LIVE TYPE TESTER & SANDBOX                            -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="light" data-title-tr="Deneme" data-title-en="Tester" role="group" aria-roledescription="slide" aria-label="4 / 8">
+      <div class="s4-wrap" id="s4Wrap" data-surface="paper">
+        <div class="s4-toolbar">
+          <div class="s4-sliders">
+            <div class="slider-ctrl">
+              <label for="s4Wght"><span data-tr="Ağırlık" data-en="Weight">Ağırlık</span><span class="tnum" id="s4WghtVal">700</span></label>
+              <input type="range" id="s4Wght" min="200" max="900" step="1" value="700"/>
+            </div>
+            <div class="slider-ctrl">
+              <label for="s4Slnt"><span data-tr="İtalik" data-en="Italic">İtalik</span><span class="tnum" id="s4SlntVal">0°</span></label>
+              <input type="range" id="s4Slnt" min="-12" max="0" step="12" value="0"/>
+            </div>
+            <div class="slider-ctrl">
+              <label for="s4Size"><span data-tr="Boyut" data-en="Size">Boyut</span><span class="tnum" id="s4SizeVal">92px</span></label>
+              <input type="range" id="s4Size" min="24" max="168" step="1" value="92"/>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="s4-btn sq-pill" data-feat="ss01" aria-pressed="false">ss01</button>
+            <button type="button" class="s4-btn sq-pill" data-feat="ss02" aria-pressed="false">ss02</button>
+            <button type="button" class="s4-btn sq-pill" data-feat="tnum" aria-pressed="true">tnum</button>
+            <button type="button" class="s4-btn sq-pill" data-feat="liga" aria-pressed="true">liga</button>
+            <span style="width:1px; height:22px; background:currentColor; opacity:0.2; margin:0 4px;"></span>
+            <button type="button" class="s4-btn sq-pill" data-surf="paper" aria-pressed="true">Paper</button>
+            <button type="button" class="s4-btn sq-pill" data-surf="ink" aria-pressed="false">Ink</button>
+            <button type="button" class="s4-btn sq-pill" data-surf="amethyst" aria-pressed="false">Amethyst</button>
+          </div>
+        </div>
+
+        <div class="s4-presets">
+          <button type="button" class="s4-btn sq-pill" data-sample="İstanbul Boğaziçi · Sighișoara · København · 2026">İstanbul &amp; Europe</button>
+          <button type="button" class="s4-btn sq-pill" data-sample="Hamburgefonstiv — ÇĞİÖŞÜ ȘȚĂ ÆØẞ &amp; ₺ 48.210,00">Specimen Pangram</button>
+          <button type="button" class="s4-btn sq-pill" data-sample="Neue Musik &amp; Raumakustik · Schönberg, Bartók, Saygun, Ligeti">Editorial</button>
+          <button type="button" class="s4-btn sq-pill" data-sample="minare · mimar · ffl · 0123456789 · ₺ € £ $ ¥ ₽ ₼ ₿">OpenType Test</button>
+        </div>
+
+        <div class="s4-stage">
+          <div class="vf s4-editor" id="s4Editor" contenteditable="true" spellcheck="false" aria-label="Interactive font playground">İstanbul Boğaziçi · Sighișoara · København · 2026</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 05 — PAN-EUROPEAN & ISTANBUL LIVE DIACRITICS WALL          -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="dark" data-title-tr="Diller" data-title-en="Languages" role="group" aria-roledescription="slide" aria-label="5 / 8">
+      <div class="s5-wrap">
+        <div class="s5-bands" id="s5Bands"></div>
+        <div class="s5-inspector">
+          <div style="display:flex; align-items:baseline; gap:16px; min-width:0;">
+            <strong class="vf" id="s5WordOut" style="font-size:22px; font-variation-settings:'wght' 800,'slnt' 0">Sighișoara</strong>
+            <span class="micro" id="s5LangOut" style="color:var(--amethyst)">ROMANIAN</span>
+            <span class="vf tnum" id="s5CharsOut" style="font-size:14px; opacity:0.74; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ș (U+0219)</span>
+          </div>
+          <div class="micro" style="opacity:0.62" data-tr="İNCELEMEK İÇİN KELİMEYE DOKUN" data-en="HOVER OR CLICK ANY WORD">İNCELEMEK İÇİN KELİMEYE DOKUN</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 06 — COMPLETE 526-GLYPH INTERACTIVE INSPECTOR              -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="dark" data-title-tr="Glifler" data-title-en="Glyphs" role="group" aria-roledescription="slide" aria-label="6 / 8">
+      <div class="s6-grid">
+        <div class="s6-left">
+          <div class="s6-filters">
+            <div class="s6-cat-row" id="s6Cats" role="group" aria-label="Glyph categories"></div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="range" id="s6Wght" min="200" max="900" step="50" value="400" style="width:110px" aria-label="Glyph grid weight"/>
+              <button type="button" class="chip chip-dark sq-pill" id="s6SlntBtn" aria-pressed="false">−12°</button>
+            </div>
+          </div>
+          <div class="s6-cells" id="s6Cells" role="listbox" aria-label="Glyph grid"></div>
+        </div>
+
+        <div class="s6-right">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <span class="micro" style="color:var(--amethyst)" data-tr="GLİF ANATOMİSİ" data-en="GLYPH INSPECTOR">GLİF ANATOMİSİ</span>
+            <span class="micro tnum" id="s6Count" style="opacity:0.6">481 / 526</span>
+          </div>
+
+          <div class="s6-stage">
+            <div class="s6-metric-box">
+              <div class="s6-guide" style="top:17.17%; justify-content:flex-start; padding-left:4px;">ASC 744</div>
+              <div class="s6-guide" style="top:20.17%">CAP 708</div>
+              <div class="s6-guide" style="top:35.83%">X-H 520</div>
+              <div class="s6-guide" style="top:79.17%">BASE 0</div>
+              <div class="s6-guide" style="top:96.83%">DESC −212</div>
+              <div class="vf s6-big-glyph" id="s6Big">Ğ</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="s6-meta-grid">
+              <div><div class="micro" style="opacity:0.54">UNICODE</div><div class="vf tnum" id="s6Hex" style="font-size:20px; font-variation-settings:'wght' 700,'slnt' 0">U+011E</div></div>
+              <div><div class="micro" style="opacity:0.54">GLYPH</div><div class="vf" id="s6Name" style="font-size:20px; font-variation-settings:'wght' 700,'slnt' 0">Gbreve</div></div>
+              <div><div class="micro" style="opacity:0.54">ADVANCE</div><div class="vf tnum" id="s6Adv" style="font-size:18px; font-variation-settings:'wght' 500,'slnt' 0">766 u</div></div>
+              <div><div class="micro" style="opacity:0.54">UPM</div><div class="vf tnum" style="font-size:18px; font-variation-settings:'wght' 500,'slnt' 0">1000</div></div>
+            </div>
+            <button type="button" class="ot-toggle sq-pill" id="s6CopyBtn" style="width:100%; justify-content:center; background:var(--ink); color:var(--paper); border-color:var(--ink);" data-tr="KARAKTERİ KOPYALA" data-en="COPY CHARACTER">KARAKTERİ KOPYALA</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 07 — 6-PLATE SPECIMEN GALLERY & COLOPHON                   -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="light" data-title-tr="Galeri" data-title-en="Plates" role="group" aria-roledescription="slide" aria-label="7 / 8">
+      <div class="s7-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <h2 class="vf" style="font-size:clamp(22px,2.4vw,32px); font-variation-settings:'wght' 900,'slnt' 0" data-tr="6 Specimen Plakası" data-en="6 Specimen Plates">6 Specimen Plates</h2>
+          <span class="micro" style="color:var(--amethyst)" data-tr="TAM EKRAN İÇİN TIKLA" data-en="CLICK ANY PLATE TO INSPECT">CLICK ANY PLATE TO INSPECT</span>
+        </div>
+
+        <div class="s7-gallery" id="s7Gallery"></div>
+
+        <footer class="s7-colophon">
+          <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+            <svg class="brand-lockup" viewBox="0 38 3281 414" width="159" height="20" aria-label="Mozole Studio" role="img">
+    <path class="brand-text" d="M15.468 160.92L14.917 160.92L14.084 160.924L13.104 160.938L12.025 160.977L10.879 161.056L9.695 161.193L8.498 161.407L7.315 161.715L6.17 162.133L5.087 162.669L4.088 163.329L3.191 164.111L2.409 165.008L1.749 166.007L1.213 167.09L0.795 168.235L0.487 169.418L0.273 170.615L0.136 171.799L0.057 172.945L0.018 174.024L0.004 175.004L0 175.837L0 176.388L0 233.983L1.207 233.984L3.033 233.991L5.181 234.025L7.547 234.113L10.057 234.293L12.653 234.606L15.276 235.095L17.869 235.799L20.379 236.752L22.752 237.976L24.941 239.483L26.907 241.269L28.622 243.318L30.068 245.598L31.243 248.07L32.158 250.685L32.834 253.387L33.303 256.119L33.603 258.823L33.776 261.439L33.861 263.903L33.893 266.141L33.9 268.043L33.901 269.301L33.901 160.92ZM1356.413 38L1355.862 38L1355.029 38.004L1354.049 38.018L1352.97 38.057L1351.824 38.136L1350.64 38.273L1349.443 38.487L1348.26 38.795L1347.115 39.213L1346.032 39.749L1345.033 40.409L1344.136 41.191L1343.354 42.088L1342.694 43.087L1342.158 44.17L1341.74 45.315L1341.432 46.498L1341.218 47.695L1341.081 48.879L1341.002 50.025L1340.963 51.104L1340.949 52.084L1340.945 52.917L1340.945 53.468L1340.945 111.063L1342.152 111.064L1343.978 111.071L1346.126 111.105L1348.492 111.193L1351.002 111.373L1353.598 111.686L1356.221 112.175L1358.814 112.879L1361.324 113.832L1363.697 115.056L1365.886 116.563L1367.852 118.349L1369.567 120.398L1371.013 122.678L1372.188 125.15L1373.103 127.765L1373.779 130.467L1374.248 133.199L1374.548 135.903L1374.721 138.519L1374.806 140.983L1374.838 143.221L1374.845 145.123L1374.846 146.381L1374.846 38ZM402.682 153.437C355.963 153.437 322.951 177.106 307.989 208.274C296.148 175.867 270.617 153.437 221.404 153.437C179.656 153.437 149.748 177.733 134.803 208.274L134.803 160.92L33.901 160.92L33.901 269.301L33.901 270.193L33.901 285.962L33.901 290.086L33.901 446.287L134.803 446.287L134.803 302.356C134.803 260.6 146.644 233.181 179.656 233.181C210.191 233.181 217.673 253.135 217.673 291.141L217.673 446.287L318.592 446.287L318.592 302.356C318.592 260.6 329.805 233.181 363.427 233.181C393.963 233.181 400.816 253.135 400.816 291.141L400.816 446.287L501.735 446.287L501.735 264.35C501.735 206.408 479.309 153.437 402.682 153.437ZM658.938 147.72C567.987 147.72 515.735 210.519 515.735 299.86C515.735 389.849 567.987 452 658.938 452C749.267 452 802.142 389.849 802.142 299.86C802.142 210.519 749.267 147.72 658.938 147.72ZM658.938 373.017C623.43 373.017 616.711 343.236 616.711 299.86C616.711 256.485 623.43 226.703 658.938 226.703C693.824 226.703 701.167 256.485 701.167 299.86C701.167 343.236 693.824 373.017 658.938 373.017ZM1064.618 212.873L1064.618 160.912L811.142 160.912L811.143 232.956L951.266 232.956L825.824 357.345C816.448 366.253 811.143 378.602 811.143 391.514L811.143 446.283L1064.617 446.283L1064.617 369.1L922.823 369.1L1050.014 246.969C1059.343 238.065 1064.618 225.749 1064.618 212.873ZM1216.821 147.72C1125.87 147.72 1073.618 210.519 1073.618 299.86C1073.618 389.849 1125.87 452 1216.821 452C1307.151 452 1360.025 389.849 1360.025 299.86C1360.025 210.519 1307.151 147.72 1216.821 147.72ZM1216.821 373.017C1181.313 373.017 1174.594 343.236 1174.594 299.86C1174.594 256.485 1181.313 226.703 1216.821 226.703C1251.707 226.703 1259.05 256.485 1259.05 299.86C1259.05 343.236 1251.707 373.017 1216.821 373.017ZM1374.846 38L1374.846 446.287L1476.045 446.287L1476.045 38L1374.846 38ZM1776 292.092C1776 213.755 1726.787 147.72 1633.966 147.72C1547.375 147.72 1491.045 213.629 1491.045 304.913C1491.045 388.288 1545.299 452 1635.212 452C1715.373 452 1759.804 415.098 1774.131 349.063L1693.147 341.294C1681.921 367.441 1661.799 373.665 1638.949 373.665C1610.474 373.665 1583.506 356.832 1581.015 321.225L1776 321.225ZM1582.261 270.728C1585.998 243.536 1600.327 222.82 1632.719 222.82C1662.622 222.82 1678.818 244.831 1680.065 270.728Z" fill="currentColor"/>
+    <g transform="translate(1812, 351.287) scale(0.098140)"><path d="M968 0L968 968L265.194 968L265.194 847.821L265.19 837.984L265.131 823.105L264.878 805.596L264.215 786.32L262.865 765.858L260.516 744.706L256.847 723.332L251.559 702.195L244.405 681.743L235.211 662.404L223.897 644.563L210.485 628.539L195.103 614.566L177.978 602.779L159.415 593.2L139.784 585.747L119.494 580.239L98.978 576.416L78.675 573.969L59.034 572.562L40.531 571.872L23.725 571.609L9.443 571.547L0 571.543L0 121L0.002 116.691L0.029 110.175L0.144 102.507L0.447 94.064L1.062 85.103L2.134 75.839L3.809 66.478L6.221 57.221L9.485 48.264L13.68 39.794L18.843 31.98L24.962 24.962L31.98 18.843L39.794 13.68L48.264 9.485L57.221 6.221L66.478 3.809L75.839 2.134L85.103 1.062L94.064 0.447L102.507 0.144L110.175 0.029L116.691 0.002L121 0Z" fill="#9046CF"/></g>
+    <path class="brand-text" d="M2175 236C2170 177 2127 147.72 2064 147.72C1998 147.72 1955.5 179.5 1955.5 230.5C1955.5 283 1997 307 2063 320.5C2106 329 2122.5 340 2122.5 363C2122.5 388.5 2099.5 401.5 2065 401.5C2028.5 401.5 2008.5 387.5 2004.5 355.5L1945 360.5C1949.5 419 1994.5 452 2065 452C2137 452 2185 417 2185 360.5C2185 305.5 2141 281.5 2071 268C2030 259.5 2014.5 248 2014.5 229C2014.5 207.5 2034 196.5 2064 196.5C2095.5 196.5 2112 208.5 2116 240L2175 236ZM2223 81L2223 160.92L2189 160.92L2189 211.42L2223 211.42L2223 374C2223 428 2250 452 2307 452L2333 452L2333 401.5L2319 401.5C2292.5 401.5 2283 392 2283 367L2283 211.42L2331 211.42L2331 160.92L2283 160.92L2283 81ZM2347 160.92L2347 347C2347 413 2383 452 2453 452C2496 452 2536 431 2536 406L2536 446.287L2596 446.287L2596 160.92L2536 160.92L2536 337C2536 380 2512 401.5 2466 401.5C2428 401.5 2407 378 2407 336L2407 160.92ZM2886 38L2826 38L2826 188C2826 164 2784 147.72 2740 147.72C2665 147.72 2623 206 2623 299.86C2623 394 2665 452 2740 452C2784 452 2826 436 2826 412L2826 446.287L2886 446.287ZM2754.5 198.22C2799.5 198.22 2826 236 2826 299.86C2826 364 2799.5 401.5 2754.5 401.5C2709.5 401.5 2683 364 2683 299.86C2683 236 2709.5 198.22 2754.5 198.22ZM2928 160.92L2928 446.287L2988 446.287L2988 160.92ZM2958 57L2963.897 57.076L2967.338 57.305L2970.184 57.685L2972.672 58.219L2974.895 58.904L2976.899 59.743L2978.71 60.736L2980.344 61.884L2981.811 63.189L2983.116 64.656L2984.264 66.29L2985.257 68.101L2986.096 70.105L2986.781 72.328L2987.315 74.816L2987.695 77.662L2987.924 81.103L2988 87L2988 87L2987.924 92.897L2987.695 96.338L2987.315 99.184L2986.781 101.672L2986.096 103.895L2985.257 105.899L2984.264 107.71L2983.116 109.344L2981.811 110.811L2980.344 112.116L2978.71 113.264L2976.899 114.257L2974.895 115.096L2972.672 115.781L2970.184 116.315L2967.338 116.695L2963.897 116.924L2958 117L2958 117L2952.103 116.924L2948.662 116.695L2945.816 116.315L2943.328 115.781L2941.105 115.096L2939.101 114.257L2937.29 113.264L2935.656 112.116L2934.189 110.811L2932.884 109.344L2931.736 107.71L2930.743 105.899L2929.904 103.895L2929.219 101.672L2928.685 99.184L2928.305 96.338L2928.076 92.897L2928 87L2928 87L2928.076 81.103L2928.305 77.662L2928.685 74.816L2929.219 72.328L2929.904 70.105L2930.743 68.101L2931.736 66.29L2932.884 64.656L2934.189 63.189L2935.656 61.884L2937.29 60.736L2939.101 59.743L2941.105 58.904L2943.328 58.219L2945.816 57.685L2948.662 57.305L2952.103 57.076L2958 57ZM3147 147.72C3062.848 147.72 3013 210.25 3013 299.86C3013 389.47 3062.848 452 3147 452C3231.152 452 3281 389.47 3281 299.86C3281 210.25 3231.152 147.72 3147 147.72ZM3147 401.5C3104.45 401.5 3073 358.303 3073 299.86C3073 241.417 3104.45 198.22 3147 198.22C3189.55 198.22 3221 241.417 3221 299.86C3221 358.303 3189.55 401.5 3147 401.5Z" fill="currentColor"/>
+  </svg>
+            <span class="vf" style="font-size:15px; opacity:0.72; font-variation-settings:'wght' 400,'slnt' 0">Fatih Alper Karaduman · Istanbul · 2026</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:18px;">
+            <a href="https://mozole.studio" target="_blank" rel="noopener" class="micro" style="color:var(--ink); text-decoration:none;">mozole.studio</a>
+            <a href="https://github.com/MozoleStudio/MozoleGrotesk" target="_blank" rel="noopener" class="micro" style="color:var(--amethyst); text-decoration:none;">GitHub</a>
+            <span class="micro tnum" style="opacity:0.62">SIL OFL 1.1</span>
+          </div>
+        </footer>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 08 — FULL-SCREEN MOZOLE × SIGNATURE EDITION                -->
+    <!-- ================================================================ -->
+    <article class="slide" data-hud="dark" data-title-tr="İmza" data-title-en="Signature" role="group" aria-roledescription="slide" aria-label="8 / 8">
+      <div class="s8-wrap">
+        <div class="s8-lockup">
+          <svg class="s8-mozole" viewBox="0 38 1776 414" aria-label="Mozole" role="img">
+            <path d="M15.468 160.92L14.917 160.92L14.084 160.924L13.104 160.938L12.025 160.977L10.879 161.056L9.695 161.193L8.498 161.407L7.315 161.715L6.17 162.133L5.087 162.669L4.088 163.329L3.191 164.111L2.409 165.008L1.749 166.007L1.213 167.09L0.795 168.235L0.487 169.418L0.273 170.615L0.136 171.799L0.057 172.945L0.018 174.024L0.004 175.004L0 175.837L0 176.388L0 233.983L1.207 233.984L3.033 233.991L5.181 234.025L7.547 234.113L10.057 234.293L12.653 234.606L15.276 235.095L17.869 235.799L20.379 236.752L22.752 237.976L24.941 239.483L26.907 241.269L28.622 243.318L30.068 245.598L31.243 248.07L32.158 250.685L32.834 253.387L33.303 256.119L33.603 258.823L33.776 261.439L33.861 263.903L33.893 266.141L33.9 268.043L33.901 269.301L33.901 160.92ZM1356.413 38L1355.862 38L1355.029 38.004L1354.049 38.018L1352.97 38.057L1351.824 38.136L1350.64 38.273L1349.443 38.487L1348.26 38.795L1347.115 39.213L1346.032 39.749L1345.033 40.409L1344.136 41.191L1343.354 42.088L1342.694 43.087L1342.158 44.17L1341.74 45.315L1341.432 46.498L1341.218 47.695L1341.081 48.879L1341.002 50.025L1340.963 51.104L1340.949 52.084L1340.945 52.917L1340.945 53.468L1340.945 111.063L1342.152 111.064L1343.978 111.071L1346.126 111.105L1348.492 111.193L1351.002 111.373L1353.598 111.686L1356.221 112.175L1358.814 112.879L1361.324 113.832L1363.697 115.056L1365.886 116.563L1367.852 118.349L1369.567 120.398L1371.013 122.678L1372.188 125.15L1373.103 127.765L1373.779 130.467L1374.248 133.199L1374.548 135.903L1374.721 138.519L1374.806 140.983L1374.838 143.221L1374.845 145.123L1374.846 146.381L1374.846 38ZM402.682 153.437C355.963 153.437 322.951 177.106 307.989 208.274C296.148 175.867 270.617 153.437 221.404 153.437C179.656 153.437 149.748 177.733 134.803 208.274L134.803 160.92L33.901 160.92L33.901 269.301L33.901 270.193L33.901 285.962L33.901 290.086L33.901 446.287L134.803 446.287L134.803 302.356C134.803 260.6 146.644 233.181 179.656 233.181C210.191 233.181 217.673 253.135 217.673 291.141L217.673 446.287L318.592 446.287L318.592 302.356C318.592 260.6 329.805 233.181 363.427 233.181C393.963 233.181 400.816 253.135 400.816 291.141L400.816 446.287L501.735 446.287L501.735 264.35C501.735 206.408 479.309 153.437 402.682 153.437ZM658.938 147.72C567.987 147.72 515.735 210.519 515.735 299.86C515.735 389.849 567.987 452 658.938 452C749.267 452 802.142 389.849 802.142 299.86C802.142 210.519 749.267 147.72 658.938 147.72ZM658.938 373.017C623.43 373.017 616.711 343.236 616.711 299.86C616.711 256.485 623.43 226.703 658.938 226.703C693.824 226.703 701.167 256.485 701.167 299.86C701.167 343.236 693.824 373.017 658.938 373.017ZM1064.618 212.873L1064.618 160.912L811.142 160.912L811.143 232.956L951.266 232.956L825.824 357.345C816.448 366.253 811.143 378.602 811.143 391.514L811.143 446.283L1064.617 446.283L1064.617 369.1L922.823 369.1L1050.014 246.969C1059.343 238.065 1064.618 225.749 1064.618 212.873ZM1216.821 147.72C1125.87 147.72 1073.618 210.519 1073.618 299.86C1073.618 389.849 1125.87 452 1216.821 452C1307.151 452 1360.025 389.849 1360.025 299.86C1360.025 210.519 1307.151 147.72 1216.821 147.72ZM1216.821 373.017C1181.313 373.017 1174.594 343.236 1174.594 299.86C1174.594 256.485 1181.313 226.703 1216.821 226.703C1251.707 226.703 1259.05 256.485 1259.05 299.86C1259.05 343.236 1251.707 373.017 1216.821 373.017ZM1374.846 38L1374.846 446.287L1476.045 446.287L1476.045 38L1374.846 38ZM1776 292.092C1776 213.755 1726.787 147.72 1633.966 147.72C1547.375 147.72 1491.045 213.629 1491.045 304.913C1491.045 388.288 1545.299 452 1635.212 452C1715.373 452 1759.804 415.098 1774.131 349.063L1693.147 341.294C1681.921 367.441 1661.799 373.665 1638.949 373.665C1610.474 373.665 1583.506 356.832 1581.015 321.225L1776 321.225ZM1582.261 270.728C1585.998 243.536 1600.327 222.82 1632.719 222.82C1662.622 222.82 1678.818 244.831 1680.065 270.728Z" fill="#9046CF"/>
+          </svg>
+          <span class="vf s8-cross" aria-hidden="true">×</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2481.095541 949.048352" class="s8-sig">
+  <title>Fatih Alper Karaduman — Signature</title>
+  <g transform="translate(-289.335212,1235.879850) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M13964 12341 c-66 -40 -166 -190 -225 -336 -20 -49 -48 -115 -62
+-145 -13 -30 -28 -71 -32 -90 -4 -19 -15 -51 -25 -70 -10 -19 -28 -57 -41 -85
+-13 -27 -61 -117 -109 -198 -96 -167 -99 -172 -157 -278 -23 -42 -67 -111 -97
+-153 -31 -43 -56 -82 -56 -88 0 -21 -95 -171 -133 -211 -23 -24 -57 -72 -76
+-108 -37 -71 -133 -222 -180 -284 -16 -22 -69 -98 -117 -170 -48 -71 -103
+-152 -122 -180 -18 -27 -55 -83 -80 -124 -135 -214 -296 -454 -374 -560 -77
+-103 -149 -208 -160 -231 -7 -14 -38 -63 -68 -110 -31 -47 -78 -120 -105 -163
+-28 -42 -78 -115 -111 -160 -34 -45 -71 -103 -84 -127 -12 -25 -39 -67 -59
+-95 -20 -27 -49 -70 -64 -95 -15 -25 -48 -72 -72 -105 -46 -61 -109 -154 -211
+-311 -61 -94 -129 -174 -149 -174 -7 0 -39 -14 -71 -31 -33 -17 -86 -42 -119
+-54 -33 -13 -107 -43 -165 -68 -128 -53 -227 -83 -301 -90 -50 -5 -60 -2 -109
+29 -30 19 -58 34 -62 34 -5 0 -70 27 -146 59 -224 97 -528 191 -715 222 -278
+46 -480 44 -703 -6 -222 -49 -294 -175 -212 -372 93 -226 439 -411 823 -439
+150 -11 370 -6 485 12 52 8 129 19 170 24 99 11 208 37 390 89 142 42 182 41
+226 -3 47 -47 44 -64 -33 -180 -36 -55 -99 -150 -138 -211 -166 -254 -189
+-287 -229 -332 -24 -27 -49 -59 -56 -73 -17 -34 -118 -174 -211 -293 -42 -54
+-82 -110 -89 -125 -22 -43 -152 -212 -172 -223 -10 -5 -28 -25 -41 -43 -12
+-19 -50 -72 -84 -119 -34 -47 -68 -98 -77 -114 -8 -16 -42 -60 -75 -96 -60
+-67 -178 -210 -259 -315 -23 -31 -72 -87 -110 -126 -37 -39 -112 -125 -167
+-190 -229 -274 -780 -840 -842 -865 -35 -14 -47 -10 -147 52 -46 29 -46 29
+-88 8 -47 -23 -297 -248 -328 -296 -30 -45 -25 -74 26 -151 114 -172 235 -238
+363 -200 76 22 270 131 370 206 119 90 571 559 661 686 49 68 166 214 246 306
+28 31 77 97 109 146 33 49 71 97 85 107 27 19 82 90 169 220 29 44 90 127 136
+185 86 110 152 205 178 255 9 17 40 58 70 91 30 34 65 79 78 100 12 22 66 100
+119 174 53 74 129 184 169 245 41 60 99 143 130 183 31 41 63 83 71 95 8 12
+38 55 67 94 29 40 53 75 53 78 0 7 101 158 166 250 27 39 62 90 76 115 36 61
+92 120 114 120 29 0 315 -299 450 -470 55 -70 177 -254 238 -360 20 -36 41
+-72 47 -80 38 -62 103 -206 146 -324 8 -22 29 -71 48 -110 58 -122 71 -195 55
+-301 -6 -39 -17 -135 -25 -215 -18 -186 -42 -355 -55 -400 -6 -19 -15 -106
+-19 -192 -5 -86 -12 -162 -16 -168 -15 -25 -24 -397 -14 -555 6 -88 11 -173
+11 -188 -2 -61 27 -139 74 -196 140 -171 342 -177 420 -12 25 52 65 297 58
+352 -3 30 0 63 9 90 18 53 24 659 7 703 -32 85 -45 724 -16 841 8 33 26 107
+40 163 14 57 26 119 26 137 0 19 9 71 20 117 11 46 20 106 20 134 0 28 9 77
+20 109 11 32 20 70 20 84 0 14 9 58 20 96 11 38 20 86 20 105 0 19 9 67 19
+105 11 39 35 133 54 210 19 77 44 176 57 220 12 44 26 100 30 125 5 25 16 65
+24 89 9 24 16 62 16 84 0 38 11 82 61 243 11 33 19 78 19 100 0 35 11 76 57
+214 8 25 19 72 24 105 14 87 114 413 146 475 7 14 13 42 13 63 0 21 9 55 20
+77 11 22 20 47 20 56 0 45 112 179 199 236 31 21 83 57 117 80 33 24 94 64
+135 90 109 70 216 142 284 190 33 24 78 52 100 63 49 24 103 61 200 138 40 31
+76 57 80 57 8 0 128 86 442 316 223 164 238 174 260 174 26 0 36 -26 28 -67
+-11 -46 -73 -192 -106 -243 -8 -14 -28 -53 -43 -88 -15 -34 -43 -90 -62 -123
+-19 -34 -34 -66 -34 -72 0 -6 -45 -103 -101 -216 -55 -113 -117 -242 -138
+-286 -21 -44 -47 -101 -59 -126 -12 -25 -22 -49 -22 -52 0 -4 -45 -99 -100
+-212 -55 -112 -100 -209 -100 -216 0 -6 -8 -23 -18 -37 -17 -26 -41 -79 -83
+-184 -11 -29 -38 -89 -60 -133 -22 -44 -39 -86 -39 -93 0 -6 -9 -29 -20 -49
+-11 -21 -20 -44 -20 -53 0 -15 -30 -98 -56 -155 -7 -16 -20 -48 -28 -70 -7
+-22 -20 -56 -27 -75 -7 -19 -21 -60 -32 -90 -10 -30 -27 -72 -38 -92 -10 -20
+-19 -43 -19 -50 0 -7 -9 -35 -19 -63 -10 -27 -23 -68 -29 -90 -10 -43 -24 -82
+-52 -155 -37 -94 -100 -306 -100 -335 0 -16 -9 -50 -20 -74 -11 -24 -20 -55
+-20 -70 0 -14 -9 -44 -19 -67 -10 -23 -24 -81 -30 -130 -7 -49 -16 -102 -20
+-119 -18 -63 -33 -308 -23 -377 38 -255 311 -454 494 -362 184 93 386 335 547
+654 98 194 135 263 155 291 9 13 16 30 16 39 0 18 115 247 136 270 7 9 27 49
+45 90 17 41 42 88 54 105 12 16 34 53 47 80 76 156 148 279 201 341 20 25 37
+54 37 64 0 26 106 230 164 315 26 39 71 106 101 150 122 181 125 185 149 185
+13 0 27 -8 30 -17 9 -23 -3 -104 -20 -131 -8 -12 -19 -41 -24 -65 -4 -23 -16
+-64 -26 -92 -66 -190 -115 -338 -126 -380 -5 -22 -18 -67 -29 -100 -10 -33
+-19 -71 -19 -85 0 -14 -8 -41 -18 -60 -11 -19 -22 -55 -26 -79 -4 -24 -13 -56
+-21 -72 -8 -15 -15 -41 -15 -56 0 -15 -9 -59 -21 -98 -30 -101 -55 -189 -78
+-275 -11 -41 -29 -109 -41 -150 -20 -75 -46 -162 -75 -255 -9 -27 -22 -72 -30
+-100 -7 -27 -27 -88 -44 -135 -17 -47 -31 -92 -31 -101 0 -9 -16 -59 -36 -110
+-20 -52 -40 -110 -44 -129 -5 -19 -16 -56 -24 -82 -38 -113 -48 -145 -56 -173
+-5 -16 -16 -52 -26 -80 -9 -27 -24 -72 -34 -100 -9 -27 -24 -72 -34 -100 -10
+-27 -21 -68 -25 -90 -4 -22 -15 -54 -24 -72 -9 -18 -17 -47 -17 -64 0 -30 -38
+-157 -61 -204 -5 -11 -16 -42 -23 -70 -8 -27 -24 -81 -35 -120 -12 -38 -30
+-101 -42 -140 -11 -38 -25 -87 -30 -107 -23 -93 -30 -118 -58 -203 -16 -49
+-39 -128 -51 -175 -12 -47 -30 -112 -41 -146 -31 -100 -27 -238 10 -295 60
+-93 139 -130 217 -101 52 19 114 81 114 114 0 11 11 44 24 72 31 65 56 171 56
+233 0 31 7 59 20 78 11 17 20 37 20 45 0 8 9 32 20 53 11 20 20 54 20 74 0 21
+9 58 20 82 11 24 20 52 20 62 0 11 9 37 20 59 11 22 20 45 20 52 1 7 9 31 20
+53 11 22 19 48 20 57 0 16 6 33 59 151 11 26 21 55 21 65 1 9 9 35 20 57 11
+22 19 48 20 57 0 10 9 37 19 60 11 24 40 93 66 153 25 61 53 122 61 137 8 14
+14 34 14 45 0 20 30 106 59 168 31 69 57 128 86 195 15 36 33 71 39 79 10 13
+19 34 51 121 28 77 56 133 93 185 19 27 66 109 102 182 37 72 76 144 87 160
+11 15 30 46 42 68 12 22 31 56 43 75 11 19 36 63 55 98 19 34 50 86 69 115 19
+28 34 56 34 60 0 5 15 30 33 56 19 25 46 69 62 96 28 49 134 216 232 363 62
+94 127 199 149 237 19 35 139 218 227 350 67 100 152 205 175 219 11 6 19 3
+29 -10 17 -24 16 -41 -7 -93 -11 -24 -20 -53 -20 -66 0 -13 -9 -42 -20 -66
+-11 -24 -20 -57 -20 -74 0 -16 -9 -50 -20 -74 -11 -24 -20 -58 -20 -76 0 -18
+-6 -50 -14 -71 -7 -22 -16 -61 -20 -89 -4 -27 -14 -72 -22 -99 -8 -28 -17
+-122 -20 -216 -7 -161 -6 -169 14 -198 12 -16 22 -36 22 -42 0 -57 128 -142
+235 -157 66 -9 143 38 259 156 128 129 386 454 386 484 0 10 149 225 270 392
+121 165 264 332 294 341 39 13 49 -61 16 -111 -11 -16 -20 -46 -20 -65 -1 -19
+-8 -53 -16 -75 -46 -124 -47 -418 -2 -510 43 -89 193 -198 288 -211 74 -10
+200 57 339 178 52 45 276 291 299 328 20 32 124 154 171 200 20 20 49 53 64
+73 40 53 63 49 82 -15 8 -28 15 -82 15 -120 0 -88 28 -146 106 -217 87 -79
+114 -97 176 -115 197 -56 370 33 724 373 115 110 193 171 218 171 22 0 56 -49
+56 -79 0 -15 9 -54 19 -87 11 -32 22 -70 25 -84 8 -38 107 -152 162 -187 68
+-43 187 -77 242 -69 75 10 178 72 232 139 57 70 69 94 105 206 14 47 33 94 41
+105 8 11 14 28 14 38 0 9 6 32 14 50 33 76 59 177 66 257 5 47 14 118 21 156
+26 152 -12 475 -82 690 -10 33 -19 67 -19 75 0 8 -6 26 -13 40 -7 14 -25 59
+-41 101 -47 132 -162 336 -251 446 -33 41 -76 97 -95 123 -78 110 -322 316
+-466 395 -86 47 -104 61 -104 80 0 29 9 35 80 57 78 24 226 75 285 98 28 10
+115 44 195 75 210 81 444 185 750 333 287 138 357 171 442 208 46 19 160 72
+253 118 94 46 181 87 195 91 14 4 62 30 108 56 116 69 207 113 273 133 31 10
+73 28 95 41 21 13 64 37 94 52 30 16 129 70 220 120 298 164 305 166 297 106
+-6 -50 -32 -120 -79 -218 -21 -45 -38 -87 -38 -96 0 -8 -7 -25 -16 -37 -8 -12
+-19 -35 -24 -50 -5 -15 -21 -58 -35 -97 -15 -38 -33 -88 -41 -110 -16 -45 -37
+-92 -65 -147 -11 -20 -19 -43 -19 -50 -1 -7 -9 -31 -20 -53 -11 -22 -19 -48
+-20 -59 0 -10 -8 -35 -19 -55 -17 -34 -24 -52 -57 -146 -8 -22 -21 -52 -29
+-67 -8 -14 -15 -34 -15 -45 0 -10 -7 -31 -16 -48 -8 -16 -19 -48 -24 -70 -13
+-62 -58 -187 -101 -281 -11 -23 -19 -45 -19 -50 0 -6 -16 -48 -36 -94 -20 -47
+-40 -102 -45 -122 -5 -21 -25 -71 -44 -112 -19 -41 -35 -81 -35 -88 -1 -7 -9
+-31 -20 -53 -11 -22 -19 -50 -20 -62 0 -12 -9 -42 -19 -65 -30 -69 -61 -152
+-61 -166 0 -7 -9 -30 -20 -52 -11 -22 -20 -51 -20 -65 0 -14 -9 -43 -20 -65
+-11 -22 -20 -49 -20 -60 0 -11 -9 -38 -20 -60 -11 -22 -20 -47 -20 -57 -1 -10
+-9 -36 -20 -58 -11 -22 -19 -50 -20 -63 0 -32 -53 -121 -97 -163 -38 -36 -258
+-189 -273 -189 -4 0 -47 -24 -96 -54 -49 -29 -100 -57 -114 -61 -62 -19 -309
+-151 -342 -183 -37 -35 -38 -39 -38 -104 0 -65 1 -69 46 -125 94 -117 131
+-130 300 -108 65 8 140 20 166 27 71 18 99 -18 63 -82 -8 -14 -14 -38 -15 -55
+0 -16 -9 -43 -20 -60 -11 -16 -20 -39 -20 -50 0 -11 -9 -38 -20 -60 -11 -22
+-19 -57 -20 -77 0 -21 -8 -57 -19 -80 -34 -79 -53 -142 -61 -203 -4 -33 -14
+-82 -23 -110 -9 -27 -25 -88 -37 -135 -12 -47 -30 -105 -40 -130 -9 -25 -20
+-75 -24 -112 -4 -36 -13 -82 -21 -102 -8 -19 -15 -54 -15 -77 0 -22 -8 -70
+-17 -105 -18 -65 -18 -65 12 -122 62 -117 241 -179 347 -120 39 22 98 107 98
+142 0 23 28 92 98 249 12 26 22 54 22 62 0 8 18 48 40 90 24 45 40 90 40 110
+0 25 -10 46 -40 80 -46 53 -50 86 -20 154 11 24 20 52 20 62 0 11 9 37 20 59
+11 22 20 54 20 72 0 18 9 47 20 63 11 17 20 44 20 60 0 17 7 44 16 60 24 46
+64 174 64 205 0 16 18 67 40 115 22 48 40 100 40 115 0 45 29 71 91 82 66 11
+135 15 444 24 308 9 260 9 560 -1 143 -4 343 -9 445 -10 233 -3 470 -13 490
+-21 8 -3 78 -10 155 -15 289 -18 392 -28 469 -44 43 -9 85 -14 94 -10 8 3 49
+-1 91 -9 42 -8 141 -17 220 -20 78 -4 153 -11 164 -18 12 -6 37 -10 57 -10 31
+2 58 -5 151 -40 36 -13 51 -51 44 -112 -8 -72 0 -79 80 -77 123 3 244 78 276
+169 13 38 -9 127 -47 185 -44 67 -213 167 -349 206 -177 50 -225 61 -295 65
+-41 3 -99 13 -128 21 -29 9 -113 23 -185 32 -73 8 -159 19 -192 23 -33 4 -105
+13 -160 19 -55 6 -134 15 -175 20 -41 6 -127 13 -190 16 -63 4 -142 13 -175
+21 -34 8 -140 17 -245 20 -102 2 -243 12 -315 20 -91 11 -274 17 -610 20 -312
+4 -484 9 -492 16 -7 6 -13 28 -13 49 0 45 29 77 150 167 41 30 111 88 155 127
+44 40 94 80 110 90 17 11 51 37 77 60 112 95 135 113 163 131 17 10 68 48 115
+84 47 36 104 79 128 95 24 15 61 50 84 77 22 27 55 55 74 63 18 7 77 55 131
+107 54 52 114 104 133 118 19 13 55 41 80 63 117 104 179 158 260 232 82 75
+198 179 385 347 44 39 87 84 97 99 9 14 33 40 54 55 20 16 62 54 93 84 31 31
+82 73 113 94 32 21 80 66 108 102 28 35 54 64 58 64 5 0 39 30 78 66 38 36 81
+72 96 81 14 9 30 24 35 34 4 9 92 104 196 211 103 106 195 205 205 220 9 14
+40 50 69 80 29 29 95 97 147 151 53 55 96 102 96 107 0 4 16 27 35 51 19 24
+35 52 35 62 0 32 -38 91 -72 114 -128 83 -164 103 -184 103 -25 0 -173 -135
+-329 -300 -44 -47 -152 -159 -240 -250 -88 -91 -172 -178 -186 -195 -14 -16
+-58 -59 -99 -95 -40 -36 -157 -149 -259 -251 -102 -102 -258 -255 -346 -340
+-88 -86 -176 -174 -196 -196 -21 -22 -66 -64 -100 -93 -35 -29 -100 -87 -144
+-129 -84 -80 -133 -123 -355 -313 -74 -63 -141 -123 -149 -132 -8 -10 -37 -32
+-65 -51 -28 -19 -87 -67 -132 -107 -79 -71 -104 -91 -249 -193 -39 -27 -100
+-71 -135 -98 -91 -67 -117 -58 -81 31 10 26 29 74 41 107 13 33 31 79 41 102
+11 23 19 48 19 55 0 7 9 27 20 43 11 17 20 37 20 45 0 8 9 33 20 55 11 22 19
+49 20 59 0 10 8 37 19 60 10 23 29 66 41 96 12 30 31 73 41 96 11 23 19 47 19
+54 0 7 8 31 19 54 53 117 61 138 61 160 0 28 36 120 62 158 10 14 18 31 18 37
+0 6 9 28 20 48 11 21 20 47 20 58 0 11 9 34 20 50 11 17 20 38 20 49 0 10 8
+35 19 55 31 62 61 131 61 143 0 6 8 29 19 52 52 114 61 138 61 153 0 9 9 34
+19 57 10 23 38 86 61 141 23 55 50 118 61 140 10 22 19 44 19 48 0 8 22 60 60
+142 10 22 35 81 55 130 21 50 48 113 61 141 13 28 24 56 24 63 0 12 47 105 82
+159 31 50 11 114 -51 156 -24 17 -62 46 -82 64 -82 73 -147 71 -235 -8 -82
+-72 -165 -130 -394 -275 -19 -12 -67 -43 -107 -68 -39 -26 -115 -70 -169 -98
+-53 -29 -140 -79 -192 -111 -53 -32 -99 -58 -103 -58 -4 0 -56 -26 -116 -58
+-59 -32 -123 -64 -140 -70 -18 -6 -48 -22 -65 -35 -18 -14 -60 -38 -93 -54
+-102 -51 -199 -104 -215 -118 -8 -7 -28 -17 -45 -21 -16 -4 -74 -27 -129 -51
+-54 -24 -104 -43 -111 -43 -7 0 -35 -15 -61 -33 -51 -34 -65 -41 -199 -102
+-44 -20 -87 -42 -95 -50 -8 -7 -51 -28 -95 -45 -44 -17 -101 -40 -127 -50
+-107 -44 -145 -59 -188 -73 -25 -8 -115 -42 -200 -74 -86 -33 -194 -72 -240
+-87 -47 -16 -101 -34 -120 -41 -56 -21 -131 -45 -185 -59 -27 -7 -59 -17 -70
+-23 -25 -14 -361 -96 -480 -118 -49 -9 -109 -21 -132 -26 -69 -15 -246 -1
+-332 26 -198 62 -341 6 -341 -134 0 -75 121 -169 265 -206 48 -12 91 -14 216
+-9 166 7 262 -5 359 -46 25 -10 77 -31 115 -46 88 -33 190 -87 284 -149 75
+-50 282 -251 329 -320 15 -22 44 -61 64 -86 21 -25 38 -48 38 -52 0 -3 26 -46
+59 -94 32 -49 62 -99 66 -113 4 -14 11 -29 15 -35 9 -11 40 -96 74 -205 29
+-94 43 -173 56 -320 10 -112 7 -142 -19 -279 -6 -29 -11 -84 -11 -122 0 -51
+-8 -88 -31 -151 -17 -46 -37 -105 -45 -133 -8 -27 -21 -64 -29 -82 -8 -17 -15
+-40 -15 -51 0 -12 -22 -49 -48 -84 -40 -52 -54 -63 -78 -63 -27 0 -29 3 -51
+85 -12 47 -23 98 -23 114 -1 112 -125 272 -241 310 -115 37 -125 31 -444 -237
+-27 -23 -72 -58 -100 -78 -27 -19 -87 -64 -132 -100 -308 -241 -298 -242 -288
+36 4 99 13 213 21 254 13 72 13 76 -9 125 -22 47 -29 53 -91 79 -70 29 -143
+35 -192 17 -31 -12 -184 -154 -529 -490 -295 -288 -418 -400 -438 -400 -50 0
+-58 122 -17 255 10 33 30 110 45 170 14 61 33 135 41 165 12 43 14 82 8 175
+-6 120 -6 120 -73 186 -116 116 -175 116 -309 -2 -94 -83 -292 -298 -370 -403
+-30 -39 -106 -125 -170 -191 -180 -185 -362 -382 -392 -424 -29 -39 -171 -197
+-198 -218 -40 -33 -55 37 -23 109 30 70 52 140 61 193 5 28 15 67 24 87 9 21
+16 57 16 80 0 24 9 60 20 81 11 20 20 50 20 67 0 16 8 51 19 77 10 26 21 85
+24 130 4 46 14 108 23 139 40 138 -32 282 -171 340 -80 33 -171 -4 -251 -102
+-22 -26 -61 -73 -89 -104 -127 -145 -196 -231 -240 -300 -26 -41 -66 -97 -89
+-125 -44 -52 -69 -88 -152 -215 -27 -41 -100 -144 -164 -229 -118 -158 -190
+-260 -295 -420 -76 -116 -195 -271 -218 -285 -38 -24 -49 41 -17 104 11 22 20
+55 20 75 0 20 7 50 16 68 9 17 23 62 31 99 7 37 45 163 83 280 39 117 70 225
+70 241 0 15 8 49 18 75 34 86 52 138 82 242 12 41 30 102 41 135 10 33 19 72
+19 86 0 15 7 46 16 70 20 55 34 246 25 329 -7 60 -10 65 -67 121 -66 63 -146
+96 -200 83 -56 -14 -320 -295 -405 -431 -20 -32 -60 -102 -89 -155 -28 -54
+-56 -100 -61 -104 -5 -3 -21 -29 -36 -57 -14 -29 -35 -64 -47 -78 -37 -46
+-143 -225 -209 -354 -28 -55 -77 -141 -109 -191 -32 -50 -58 -94 -58 -99 0 -4
+-17 -31 -37 -59 -20 -28 -60 -97 -90 -153 -50 -98 -129 -224 -192 -308 -16
+-22 -62 -89 -101 -150 -153 -239 -406 -563 -461 -589 -29 -14 -66 1 -76 31
+-13 37 1 271 21 348 9 33 16 75 16 92 0 18 9 61 19 95 10 35 23 81 29 103 5
+22 22 72 36 110 15 39 38 114 51 167 14 53 34 114 45 135 11 21 20 49 20 63 1
+14 9 43 20 65 11 22 19 53 20 68 0 15 9 45 20 65 36 67 100 231 100 255 0 10
+18 54 39 100 22 45 51 114 66 152 27 73 46 115 77 176 10 20 18 43 18 50 0 8
+9 25 20 39 11 14 20 30 20 37 0 6 18 50 40 97 22 47 40 89 40 94 0 18 175 390
+261 554 10 20 19 43 19 50 0 7 9 30 20 51 11 20 20 41 20 46 0 6 14 30 31 55
+32 49 76 134 133 260 20 44 61 116 91 161 30 45 66 115 81 156 14 41 44 104
+65 141 22 36 39 71 39 77 0 10 117 269 146 323 8 14 14 37 14 50 0 12 9 43 20
+67 16 35 20 65 20 153 0 107 -1 111 -29 147 -40 50 -158 106 -207 98 -37 -6
+-48 -14 -195 -145 -52 -45 -132 -108 -178 -139 -46 -31 -105 -77 -130 -103
+-25 -26 -64 -57 -86 -68 -22 -11 -65 -42 -95 -68 -30 -25 -104 -81 -165 -123
+-60 -42 -123 -86 -140 -98 -16 -12 -128 -86 -248 -165 -121 -79 -280 -184
+-355 -235 -181 -122 -329 -206 -349 -199 -17 7 -15 23 11 134 13 58 32 123 58
+197 6 17 16 55 23 85 7 30 20 72 29 92 9 21 16 51 16 68 0 17 9 56 20 87 11
+32 20 67 20 78 0 11 9 37 20 58 11 20 20 48 20 62 0 13 9 44 19 67 10 24 30
+79 44 123 14 44 33 94 41 110 9 17 16 42 16 57 0 15 9 50 20 78 11 28 20 58
+20 68 0 9 6 29 14 44 8 14 19 43 26 63 7 20 18 49 26 63 8 15 14 37 14 49 0
+12 9 45 20 73 11 28 20 58 20 67 0 9 8 34 19 57 30 65 56 132 93 241 6 17 17
+46 25 65 9 19 21 55 28 80 16 56 41 125 60 167 8 17 15 36 15 42 0 6 9 30 19
+53 11 24 30 70 42 103 12 33 30 80 40 105 10 25 30 77 44 115 15 39 42 101 61
+138 19 37 34 75 34 83 0 8 27 66 60 128 33 63 60 120 60 128 0 27 -110 172
+-151 200 -49 33 -82 35 -125 9z m-877 -2047 c-8 -38 -22 -82 -31 -99 -9 -16
+-16 -39 -16 -50 0 -21 -32 -125 -58 -185 -20 -48 -48 -164 -57 -229 -3 -30
+-15 -74 -26 -97 -10 -24 -19 -51 -19 -61 0 -10 -9 -38 -20 -62 -11 -24 -20
+-55 -20 -70 0 -14 -7 -39 -16 -56 -9 -16 -22 -50 -29 -75 -7 -25 -17 -58 -23
+-75 -15 -43 -47 -156 -72 -255 -12 -47 -28 -105 -37 -130 -8 -25 -18 -65 -22
+-90 -4 -25 -15 -61 -24 -80 -9 -19 -18 -47 -21 -62 -9 -40 -82 -108 -176 -162
+-47 -28 -124 -76 -172 -108 -49 -32 -100 -63 -115 -69 -16 -6 -37 -19 -48 -29
+-11 -10 -76 -48 -145 -85 -69 -37 -170 -93 -225 -124 -146 -82 -181 -97 -200
+-81 -25 21 -18 43 48 139 34 50 89 134 122 186 71 111 96 149 193 298 41 62
+78 121 82 132 4 11 21 37 38 58 17 21 45 61 62 90 41 66 165 256 323 492 29
+44 73 112 96 150 24 39 61 96 82 127 22 31 39 60 39 64 0 3 19 32 43 64 23 32
+57 80 75 107 45 67 71 103 112 158 19 25 50 74 68 108 46 85 127 202 159 227
+39 30 47 13 30 -66z m-653 -2187 c8 -22 5 -42 -12 -90 -12 -34 -22 -75 -22
+-92 0 -16 -9 -63 -20 -104 -11 -41 -20 -90 -20 -108 0 -19 -7 -48 -16 -66 -9
+-17 -20 -56 -24 -87 -4 -30 -14 -75 -23 -100 -8 -25 -20 -63 -26 -85 -37 -147
+-49 -196 -67 -279 -7 -33 -19 -74 -27 -90 -19 -41 -45 -152 -56 -246 -6 -41
+-17 -92 -25 -112 -9 -21 -16 -50 -16 -65 0 -15 -9 -55 -19 -88 -11 -33 -24
+-85 -30 -115 -15 -80 -31 -140 -48 -179 -7 -18 -18 -63 -22 -100 -5 -36 -14
+-79 -21 -96 -6 -16 -16 -54 -22 -84 -12 -68 -34 -103 -62 -99 -19 3 -28 15
+-66 98 -20 45 -49 93 -80 136 -16 23 -30 47 -30 52 0 5 -24 43 -53 83 -29 41
+-63 92 -77 114 -97 159 -433 549 -567 658 -70 56 -83 99 -44 148 10 13 42 67
+72 119 82 145 149 206 342 310 87 47 179 97 205 111 26 14 97 51 157 84 61 32
+132 72 159 89 28 17 71 42 97 56 133 69 180 97 247 144 179 125 199 132 216
+83z m-2979 -559 c223 -55 216 -53 374 -106 218 -72 169 -121 -164 -164 -230
+-30 -537 -13 -735 39 -52 14 -161 79 -187 113 -45 56 33 114 182 133 102 14
+454 4 530 -15z"/>
+<path d="M9299 11186 c-3 -4 -87 -14 -185 -22 -98 -9 -213 -19 -254 -23 -41
+-3 -88 -14 -105 -22 -19 -10 -70 -19 -138 -23 -59 -3 -135 -12 -170 -20 -175
+-42 -248 -56 -283 -56 -22 0 -80 -11 -129 -25 -50 -14 -111 -25 -136 -25 -26
+0 -65 -7 -88 -14 -56 -21 -156 -43 -218 -51 -28 -3 -67 -12 -85 -19 -18 -8
+-67 -19 -108 -26 -41 -6 -100 -18 -130 -25 -30 -8 -93 -22 -140 -30 -47 -9
+-113 -23 -147 -31 -34 -8 -71 -14 -82 -14 -10 0 -43 -11 -73 -25 -31 -15 -71
+-25 -98 -25 -44 0 -162 -31 -323 -84 -43 -14 -99 -26 -125 -26 -44 0 -186 -25
+-203 -36 -10 -6 -220 -61 -304 -80 -80 -17 -187 -48 -255 -73 -30 -11 -68 -20
+-83 -21 -15 0 -43 -6 -62 -14 -18 -8 -73 -24 -122 -36 -48 -12 -155 -44 -236
+-71 -81 -28 -152 -47 -156 -44 -5 3 -47 -9 -93 -26 -87 -32 -186 -63 -253 -80
+-22 -5 -84 -28 -137 -49 -53 -22 -108 -40 -122 -40 -14 0 -60 -18 -103 -41
+-43 -23 -116 -52 -163 -66 -102 -29 -196 -68 -312 -128 -48 -25 -92 -45 -98
+-45 -17 0 -282 -130 -315 -155 -16 -12 -57 -36 -90 -53 -36 -18 -97 -65 -153
+-119 -81 -77 -95 -96 -114 -151 -26 -75 -21 -97 51 -210 47 -75 213 -267 273
+-317 18 -15 62 -54 98 -87 36 -34 83 -72 105 -86 22 -13 51 -35 66 -48 33 -32
+143 -74 191 -74 28 0 46 7 63 25 44 43 28 77 -92 190 -53 49 -156 149 -228
+220 -132 130 -132 130 -138 193 -9 82 -3 91 95 154 147 95 438 248 472 248 6
+0 65 30 131 66 74 40 139 68 170 74 28 4 109 33 181 64 72 31 138 56 148 56 9
+0 41 11 71 25 30 14 78 30 108 35 31 5 77 18 104 29 26 12 84 32 128 45 44 14
+100 32 125 40 80 27 309 88 352 94 24 3 63 16 87 29 24 12 57 23 72 23 16 0
+53 11 84 24 53 24 141 50 216 66 40 7 69 -3 69 -24 0 -13 -52 -136 -114 -271
+-68 -146 -76 -166 -76 -179 0 -7 -12 -40 -26 -72 -33 -75 -37 -86 -69 -164
+-31 -75 -60 -140 -94 -207 -5 -10 -19 -52 -31 -93 -13 -41 -31 -91 -41 -111
+-11 -20 -19 -45 -19 -55 0 -11 -18 -52 -40 -92 -22 -40 -40 -79 -40 -85 -1 -7
+-9 -30 -20 -52 -11 -22 -19 -48 -20 -58 0 -9 -9 -34 -20 -54 -11 -21 -20 -44
+-20 -51 0 -7 -9 -30 -19 -50 -29 -55 -61 -138 -61 -159 0 -10 -9 -31 -20 -48
+-11 -16 -20 -38 -20 -47 0 -18 -26 -82 -61 -150 -10 -20 -19 -43 -19 -50 0 -7
+-8 -29 -19 -48 -10 -19 -31 -71 -46 -115 -15 -44 -33 -92 -41 -107 -8 -15 -14
+-36 -14 -48 0 -12 -8 -38 -19 -58 -10 -20 -31 -63 -47 -94 -26 -53 -66 -88
+-102 -88 -23 0 -199 -64 -249 -90 -31 -17 -61 -30 -68 -30 -11 0 -185 -69
+-395 -156 -36 -15 -103 -51 -149 -82 -133 -87 -140 -133 -35 -232 95 -90 154
+-100 264 -45 38 19 86 39 107 44 56 14 218 74 297 110 39 18 79 31 90 29 29
+-4 32 -42 7 -74 -12 -15 -21 -36 -21 -48 0 -11 -9 -34 -20 -51 -11 -16 -20
+-41 -20 -55 0 -14 -7 -36 -17 -49 -9 -13 -20 -45 -25 -70 -4 -25 -14 -59 -22
+-76 -38 -84 -56 -127 -56 -138 -1 -6 -9 -30 -20 -52 -11 -22 -19 -55 -20 -72
+0 -18 -8 -52 -19 -75 -29 -67 -52 -139 -61 -188 -9 -52 -34 -128 -61 -185 -11
+-22 -19 -50 -19 -63 0 -12 -7 -39 -16 -60 -31 -72 -64 -196 -64 -239 0 -24 -9
+-61 -20 -83 -11 -22 -20 -50 -20 -62 0 -13 -9 -43 -20 -67 -11 -24 -20 -64
+-20 -90 0 -25 -9 -64 -19 -86 -10 -22 -21 -79 -25 -128 -4 -48 -14 -109 -21
+-135 -8 -26 -15 -68 -15 -94 0 -25 -9 -92 -20 -148 -11 -56 -20 -130 -20 -165
+0 -143 117 -295 227 -295 51 0 130 62 204 159 57 75 67 139 29 196 -12 18 -20
+47 -20 73 0 85 50 340 101 513 10 36 19 80 19 97 0 17 6 49 14 69 21 54 73
+246 106 388 10 44 23 93 29 108 6 16 11 39 11 53 0 14 9 42 20 64 11 22 20 51
+20 65 0 14 9 43 20 65 11 22 20 48 20 59 0 11 8 40 19 63 27 63 46 117 81 238
+12 41 30 98 41 125 10 28 19 59 19 70 0 11 8 34 18 50 10 17 31 66 47 110 16
+44 35 91 42 105 7 14 13 32 13 40 0 16 31 99 60 165 10 22 23 58 29 80 6 22
+19 50 29 61 17 21 256 134 283 134 8 0 42 13 76 29 34 16 88 32 120 36 32 4
+91 17 131 31 40 13 83 24 97 24 13 0 54 11 91 25 72 27 327 83 443 96 41 5 97
+16 125 24 27 8 62 15 76 15 15 0 51 8 81 19 31 10 79 22 109 26 95 13 129 68
+94 154 -29 72 -74 92 -212 91 -64 0 -126 0 -137 0 -57 2 -254 -19 -280 -30
+-16 -6 -95 -20 -175 -30 -80 -11 -180 -30 -223 -44 -43 -14 -111 -28 -150 -32
+-67 -6 -117 -20 -271 -73 -89 -31 -109 -3 -62 88 32 64 59 125 85 196 13 33
+31 80 40 105 10 25 24 61 31 80 33 93 42 117 55 147 8 17 15 36 15 42 0 10 15
+47 61 146 10 22 20 54 23 72 3 18 21 65 40 105 18 40 44 98 57 128 12 30 31
+67 41 82 10 14 18 34 18 43 0 16 36 101 66 157 8 14 14 32 14 38 0 13 28 77
+61 142 10 20 19 44 19 53 0 9 27 72 60 141 33 68 60 129 60 134 0 11 84 195
+106 230 8 14 34 63 56 110 40 82 41 88 39 172 -2 103 13 128 90 147 99 24 207
+54 249 68 25 8 69 18 97 23 66 10 303 69 324 80 8 5 56 14 105 20 49 6 107 17
+129 25 22 7 61 16 88 19 26 3 61 12 77 21 16 8 44 15 62 15 18 0 77 11 131 25
+54 14 113 25 133 25 19 0 60 9 91 20 32 11 77 20 101 20 24 0 103 11 175 25
+73 14 170 33 217 41 47 9 104 22 128 30 23 8 68 14 100 14 31 0 93 7 137 15
+44 8 105 19 135 24 203 37 555 60 607 40 45 -17 31 -57 -52 -144 -42 -44 -78
+-90 -81 -102 -8 -32 19 -70 55 -78 35 -8 200 55 300 114 36 21 86 49 110 62
+25 13 64 48 88 77 40 49 43 57 43 110 0 112 -113 240 -250 283 -65 21 -436 41
+-451 25z"/>
+<path d="M27378 7550 c-126 -84 -92 -245 74 -343 115 -68 200 -43 241 71 28
+77 5 133 -88 216 -111 99 -148 108 -227 56z"/>
+<path d="M6170 5669 c-85 -55 -89 -61 -90 -148 0 -73 0 -73 65 -137 82 -80
+123 -95 199 -71 75 24 115 54 147 112 42 75 38 103 -21 175 -98 117 -190 138
+-300 69z"/>
+</g>
+</svg>
+
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- LIVE STATUS ANNOUNCER (WCAG) -->
+  <p class="visually-hidden" id="slideStatus" role="status" aria-live="polite"></p>
+
+  <!-- CONTINUOUS PROGRESS RAIL -->
+  <div class="deck-progress" aria-hidden="true">
+    <div class="deck-progress-fill" id="progressFill"></div>
+  </div>
+</section>
+
+<!-- NATIVE LIGHTBOX DIALOG WITH closedby="any" + SAFARI FALLBACK -->
+<dialog class="lightbox" id="lightbox" closedby="any" aria-labelledby="lbTitle">
+  <div class="lb-shell">
+    <img class="lb-img" id="lbImg" src="" alt=""/>
+    <div class="lb-bar">
+      <div class="vf" id="lbTitle" style="font-size:16px; font-variation-settings:'wght' 700,'slnt' 0"></div>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn sq-n3" id="lbPrev" aria-label="Previous plate">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="lb-btn sq-n3" id="lbNext" aria-label="Next plate">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="lb-btn sq-n3" id="lbClose" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script type="module">
+  const GLYPHS = [[33,"exclam",220],[34,"quotedbl",322],[35,"numbersign",646],[36,"dollar",588],[37,"percent",754],[38,"ampersand",722],[39,"quotesingle",182],[40,"parenleft",234],[41,"parenright",234],[42,"asterisk",440],[43,"plus",564],[44,"comma",191],[45,"hyphen",356],[46,"period",191],[47,"slash",422],[48,"zero",626],[49,"one",386],[50,"two",526],[51,"three",538],[52,"four",581],[53,"five",542],[54,"six",558],[55,"seven",496],[56,"eight",556],[57,"nine",554],[58,"colon",191],[59,"semicolon",191],[60,"less",564],[61,"equal",564],[62,"greater",564],[63,"question",492],[64,"at",860],[65,"A",678],[66,"B",702],[67,"C",682],[68,"D",728],[69,"E",610],[70,"F",558],[71,"G",734],[72,"H",710],[73,"I",236],[74,"J",554],[75,"K",628],[76,"L",552],[77,"M",812],[78,"N",712],[79,"O",758],[80,"P",650],[81,"Q",804],[82,"R",652],[83,"S",622],[84,"T",624],[85,"U",748],[86,"V",664],[87,"W",968],[88,"X",662],[89,"Y",672],[90,"Z",626],[91,"bracketleft",266],[92,"backslash",422],[93,"bracketright",266],[94,"asciicircum",481],[95,"underscore",500],[96,"grave",260],[97,"a",526],[98,"b",588],[99,"c",563],[100,"d",588],[101,"e",567],[102,"f",308],[103,"g",588],[104,"h",546],[105,"i",212],[106,"j",270],[107,"k",455],[108,"l",226],[109,"m",870],[110,"n",560],[111,"o",558],[112,"p",588],[113,"q",588],[114,"r",397],[115,"s",515],[116,"t",336],[117,"u",546],[118,"v",480],[119,"w",724],[120,"x",466],[121,"y",480],[122,"z",500],[123,"braceleft",310],[124,"bar",226],[125,"braceright",310],[126,"asciitilde",486],[161,"exclamdown",220],[162,"cent",565],[163,"sterling",514],[164,"currency",508],[165,"yen",672],[166,"brokenbar",226],[167,"section",555],[168,"dieresis",364],[169,"copyright",788],[170,"ordfeminine",354],[171,"guillemotleft",545],[172,"logicalnot",564],[174,"registered",472],[175,"macron",388],[176,"degree",344],[177,"plusminus",564],[178,"twosuperior",342],[179,"threesuperior",344],[180,"acute",258],[181,"mu",546],[182,"paragraph",640],[183,"periodcentered",191],[184,"cedilla",240],[185,"onesuperior",201],[186,"ordmasculine",381],[187,"guillemotright",545],[188,"onequarter",620],[189,"onehalf",664],[190,"threequarters",721],[191,"questiondown",492],[192,"Agrave",678],[193,"Aacute",678],[194,"Acircumflex",678],[195,"Atilde",678],[196,"Adieresis",678],[197,"Aring",678],[198,"AE",936],[199,"Ccedilla",682],[200,"Egrave",610],[201,"Eacute",610],[202,"Ecircumflex",610],[203,"Edieresis",610],[204,"Igrave",236],[205,"Iacute",236],[206,"Icircumflex",236],[207,"Idieresis",236],[208,"Eth",774],[209,"Ntilde",712],[210,"Ograve",758],[211,"Oacute",758],[212,"Ocircumflex",758],[213,"Otilde",758],[214,"Odieresis",758],[215,"multiply",564],[216,"Oslash",758],[217,"Ugrave",748],[218,"Uacute",748],[219,"Ucircumflex",748],[220,"Udieresis",748],[221,"Yacute",672],[222,"Thorn",658],[223,"germandbls",584],[224,"agrave",526],[225,"aacute",526],[226,"acircumflex",526],[227,"atilde",526],[228,"adieresis",526],[229,"aring",526],[230,"ae",921],[231,"ccedilla",563],[232,"egrave",567],[233,"eacute",567],[234,"ecircumflex",567],[235,"edieresis",567],[236,"igrave",212],[237,"iacute",212],[238,"icircumflex",212],[239,"idieresis",212],[240,"eth",577],[241,"ntilde",560],[242,"ograve",558],[243,"oacute",558],[244,"ocircumflex",558],[245,"otilde",558],[246,"odieresis",558],[247,"divide",564],[248,"oslash",558],[249,"ugrave",546],[250,"uacute",546],[251,"ucircumflex",546],[252,"udieresis",546],[253,"yacute",480],[254,"thorn",588],[255,"ydieresis",480],[256,"Amacron",678],[257,"amacron",526],[258,"Abreve",678],[259,"abreve",526],[260,"Aogonek",678],[261,"aogonek",526],[262,"Cacute",682],[263,"cacute",563],[264,"Ccircumflex",682],[265,"ccircumflex",563],[266,"Cdotaccent",682],[267,"cdotaccent",563],[268,"Ccaron",682],[269,"ccaron",563],[270,"Dcaron",728],[271,"dcaron",667],[272,"Dcroat",774],[273,"dcroat",624],[274,"Emacron",610],[275,"emacron",567],[276,"Ebreve",610],[277,"ebreve",567],[278,"Edotaccent",610],[279,"edotaccent",567],[280,"Eogonek",610],[281,"eogonek",567],[282,"Ecaron",610],[283,"ecaron",567],[284,"Gcircumflex",734],[285,"gcircumflex",588],[286,"Gbreve",734],[287,"gbreve",588],[288,"Gdotaccent",734],[289,"gdotaccent",588],[290,"Gcommaaccent",734],[291,"gcommaaccent",588],[292,"Hcircumflex",710],[293,"hcircumflex",546],[294,"Hbar",710],[295,"hbar",546],[296,"Itilde",236],[297,"itilde",212],[298,"Imacron",236],[299,"imacron",212],[300,"Ibreve",236],[301,"ibreve",212],[302,"Iogonek",236],[303,"iogonek",212],[304,"Idotaccent",236],[305,"dotlessi",212],[306,"IJ",796],[307,"ij",487],[308,"Jcircumflex",554],[309,"jcircumflex",270],[310,"Kcommaaccent",628],[311,"kcommaaccent",455],[312,"kgreenlandic",576],[313,"Lacute",552],[314,"lacute",226],[315,"Lcommaaccent",552],[316,"lcommaaccent",226],[317,"Lcaron",552],[318,"lcaron",305],[319,"Ldot",552],[320,"ldot",393],[321,"Lslash",588],[322,"lslash",286],[323,"Nacute",712],[324,"nacute",560],[325,"Ncommaaccent",712],[326,"ncommaaccent",560],[327,"Ncaron",712],[328,"ncaron",560],[329,"napostrophe",680],[330,"Eng",712],[331,"eng",560],[332,"Omacron",758],[333,"omacron",558],[334,"Obreve",758],[335,"obreve",558],[336,"Ohungarumlaut",758],[337,"ohungarumlaut",558],[338,"OE",981],[339,"oe",973],[340,"Racute",652],[341,"racute",397],[342,"Rcommaaccent",652],[343,"rcommaaccent",397],[344,"Rcaron",652],[345,"rcaron",397],[346,"Sacute",622],[347,"sacute",515],[348,"Scircumflex",622],[349,"scircumflex",515],[350,"Scedilla",622],[351,"scedilla",515],[352,"Scaron",622],[353,"scaron",515],[354,"Tcedilla",624],[355,"tcedilla",336],[356,"Tcaron",624],[357,"tcaron",465],[358,"Tbar",624],[359,"tbar",336],[360,"Utilde",748],[361,"utilde",546],[362,"Umacron",748],[363,"umacron",546],[364,"Ubreve",748],[365,"ubreve",546],[366,"Uring",748],[367,"uring",546],[368,"Uhungarumlaut",748],[369,"uhungarumlaut",546],[370,"Uogonek",748],[371,"uogonek",546],[372,"Wcircumflex",968],[373,"wcircumflex",724],[374,"Ycircumflex",672],[375,"ycircumflex",480],[376,"Ydieresis",672],[377,"Zacute",626],[378,"zacute",500],[379,"Zdotaccent",626],[380,"zdotaccent",500],[381,"Zcaron",626],[382,"zcaron",500],[383,"longs",308],[399,"Schwa",704],[402,"florin",377],[506,"Aringacute",678],[507,"aringacute",526],[508,"AEacute",936],[509,"aeacute",921],[510,"Oslashacute",762],[511,"oslashacute",562],[536,"Scommaaccent",622],[537,"scommaaccent",515],[538,"Tcommaaccent",624],[539,"tcommaaccent",336],[567,"dotlessj",270],[601,"schwa",567],[710,"circumflex",404],[711,"caron",404],[728,"breve",380],[729,"dotaccent",194],[730,"ring",252],[731,"ogonek",216],[732,"tilde",412],[733,"hungarumlaut",334],[916,"Delta",708],[937,"Omega",750],[960,"pi",602],[3647,"uni0E3F",664],[7808,"Wgrave",968],[7809,"wgrave",724],[7810,"Wacute",968],[7811,"wacute",724],[7812,"Wdieresis",968],[7813,"wdieresis",724],[7838,"Germandbls",716],[7922,"Ygrave",672],[7923,"ygrave",480],[8211,"endash",548],[8212,"emdash",892],[8214,"uni2016",406],[8216,"quoteleft",192],[8217,"quoteright",192],[8218,"quotesinglbase",192],[8220,"quotedblleft",330],[8221,"quotedblright",330],[8222,"quotedblbase",330],[8224,"dagger",460],[8225,"daggerdbl",460],[8226,"bullet",336],[8230,"ellipsis",548],[8240,"perthousand",1082],[8242,"minute",236],[8243,"second",372],[8249,"guilsinglleft",346],[8250,"guilsinglright",346],[8260,"fraction",394],[8304,"uni2070",362],[8308,"foursuperior",362],[8309,"uni2075",346],[8310,"uni2076",361],[8311,"uni2077",334],[8312,"uni2078",353],[8313,"uni2079",357],[8320,"uni2080",362],[8321,"uni2081",202],[8322,"uni2082",346],[8323,"uni2083",344],[8324,"uni2084",362],[8325,"uni2085",346],[8326,"uni2086",361],[8327,"uni2087",334],[8328,"uni2088",353],[8329,"uni2089",357],[8353,"uni20A1",680],[8358,"uni20A6",714],[8360,"uni20A8",1066],[8361,"uni20A9",978],[8362,"uni20AA",638],[8363,"uni20AB",656],[8364,"Euro",730],[8365,"uni20AD",652],[8366,"uni20AE",620],[8369,"uni20B1",734],[8370,"uni20B2",718],[8372,"uni20B4",742],[8373,"uni20B5",680],[8376,"uni20B8",624],[8377,"uni20B9",550],[8378,"uni20BA",554],[8380,"uni20BC",776],[8381,"uni20BD",684],[8382,"uni20BE",674],[8383,"uni20BF",664],[8467,"uni2113",459],[8470,"uni2116",1037],[8471,"uni2117",788],[8482,"trademark",726],[8486,"Omega",750],[8494,"estimated",604],[8531,"onethird",668],[8532,"twothirds",806],[8539,"oneeighth",666],[8540,"threeeighths",767],[8541,"fiveeighths",760],[8542,"seveneighths",677],[8592,"arrowleft",680],[8593,"arrowup",568],[8594,"arrowright",680],[8595,"arrowdown",568],[8596,"arrowboth",778],[8597,"arrowupdn",568],[8598,"uni2196",550],[8599,"uni2197",550],[8600,"uni2198",550],[8601,"uni2199",550],[8706,"partialdiff",568],[8709,"emptyset",668],[8710,"Delta",708],[8719,"product",714],[8721,"summation",628],[8722,"minus",564],[8730,"radical",685],[8734,"infinity",872],[8747,"integral",395],[8776,"approxequal",564],[8800,"notequal",564],[8804,"lessequal",564],[8805,"greaterequal",564],[9401,"uni24B9",788],[9632,"filledbox",608],[9633,"uni25A1",608],[9642,"uni25AA",432],[9643,"uni25AB",432],[9650,"triagup",648],[9651,"uni25B3",648],[9652,"uni25B4",492],[9653,"uni25B5",492],[9654,"triagrt",573],[9655,"uni25B7",573],[9656,"uni25B8",441],[9657,"uni25B9",441],[9660,"triagdn",648],[9661,"uni25BD",648],[9662,"uni25BE",492],[9663,"uni25BF",492],[9664,"triaglf",573],[9665,"uni25C1",573],[9666,"uni25C2",441],[9667,"uni25C3",441],[9670,"uni25C6",720],[9671,"uni25C7",720],[9674,"lozenge",534],[9675,"circle",660],[9676,"uni25CC",576],[9679,"uni25CF",660],[9702,"openbullet",336],[9733,"uni2605",647],[9734,"uni2606",647],[10003,"checkmark",629],[10005,"uni2715",568],[10216,"uni27E8",340],[10217,"uni27E9",340],[64256,"ff",554],[64257,"fi",483],[64258,"fl",535],[64259,"ffi",729],[64260,"ffl",760]];
+
+  const PLATES = [
+    { src: "images/01-cover.png", num: "01", tr: "Kapak — Çift Eksen", en: "Cover — Dual Axis" },
+    { src: "images/02-axes.png", num: "02", tr: "Ağırlık & Eğim Eksenleri", en: "Weight & Slant Axes" },
+    { src: "images/03-diacritics-wall.png", num: "03", tr: "Avrupa & İstanbul Duvarı", en: "Pan-European & Istanbul Wall" },
+    { src: "images/04-poster-akustik.png", num: "04", tr: "Afiş — Akustik & Raum", en: "Poster — Akustik & Raum" },
+    { src: "images/05-opentype.png", num: "05", tr: "OpenType Mimarisi", en: "OpenType Architecture" },
+    { src: "images/06-character-set.png", num: "06", tr: "Tam Karakter Seti (526)", en: "Complete Character Set (526)" },
+  ];
+
+  const WALL_BANDS = [
+    {
+      bg: "#0D0A07", rule: "rgba(244,241,234,0.12)",
+      rows: [
+        [["İstanbul","Turkish",900,0,"#F4F1EA"],["Zürich","German / Swiss",300,-12,"#BD88F3"],["București","Romanian",700,0,"#F4F1EA"],["København","Danish",500,0,"#F4F1EA"],["Łódź","Polish",900,-12,"#BD88F3"],["Nîmes","French",200,0,"#F4F1EA"],["Köln","German",800,0,"#F4F1EA"]],
+        [["Boğaziçi","Turkish",300,-12,"#F4F1EA"],["Straße","German",800,0,"#F4F1EA"],["Dvořák","Czech",900,-12,"#BD88F3"],["Gdańsk","Polish",400,0,"#F4F1EA"],["Taşköprü","Turkish",700,0,"#F4F1EA"],["Süß","German",300,-12,"#BD88F3"],["Václav","Czech",600,0,"#F4F1EA"]],
+        [["Constanța","Romanian",600,0,"#F4F1EA"],["Århus","Danish",900,-12,"#F4F1EA"],["Wrocław","Polish",300,0,"#F4F1EA"],["Reykjavík","Icelandic",800,0,"#BD88F3"],["Maßstab","German",400,-12,"#F4F1EA"],["Eger","Hungarian",700,0,"#F4F1EA"],["Rīga","Latvian",900,0,"#BD88F3"]],
+        [["Întâlnire","Romanian",200,-12,"#F4F1EA"],["Karaköy","Turkish",900,0,"#F4F1EA"],["Příběh","Czech",600,0,"#BD88F3"],["Győr","Hungarian",800,0,"#F4F1EA"],["Øresund","Danish / Swedish",300,-12,"#F4F1EA"],["Białystok","Polish",500,0,"#F4F1EA"],["Pécs","Hungarian",700,0,"#BD88F3"]],
+      ],
+    },
+    {
+      bg: "#9046CF", rule: "rgba(244,241,234,0.18)",
+      rows: [
+        [["Sighișoara","Romanian",900,0,"#F4F1EA"],["Műhely","Hungarian",300,-12,"#F4F1EA"],["Château","French",900,0,"#0D0A07"],["Þórshöfn","Icelandic / Faroese",500,0,"#F4F1EA"],["Žilina","Slovak",900,-12,"#0D0A07"],["Façade","French",400,0,"#F4F1EA"],["Åbo","Swedish / Finnish",700,0,"#F4F1EA"]],
+        [["Światło","Polish",900,0,"#0D0A07"],["Größe","German",300,-12,"#F4F1EA"],["Ölçülü","Turkish",900,0,"#F4F1EA"],["Jūrmala","Latvian",400,0,"#F4F1EA"],["Ľubovňa","Slovak",900,-12,"#0D0A07"],["Œuvre","French",500,0,"#F4F1EA"],["Târgu","Romanian",700,0,"#F4F1EA"]],
+        [["Għawdex","Maltese",700,0,"#F4F1EA"],["Klaipėda","Lithuanian",300,-12,"#F4F1EA"],["Brașov","Romanian",900,0,"#0D0A07"],["Kraków","Polish",600,0,"#F4F1EA"],["Šibenik","Croatian",900,-12,"#0D0A07"],["Orléans","French",300,0,"#F4F1EA"],["Söğüt","Turkish",800,0,"#F4F1EA"]],
+        [["Ísafjörður","Icelandic",300,-12,"#F4F1EA"],["Rüzgâr","Turkish",900,0,"#F4F1EA"],["Șantier","Romanian",900,0,"#0D0A07"],["Különös","Hungarian",400,0,"#F4F1EA"],["Poznań","Polish",900,-12,"#0D0A07"],["Éclair","French",300,0,"#F4F1EA"],["Güneş","Turkish",800,0,"#F4F1EA"]],
+      ],
+    },
+    {
+      bg: "#F4F1EA", rule: "rgba(13,10,7,0.11)",
+      rows: [
+        [["Tromsø","Norwegian",800,0,"#0D0A07"],["Sükûnet","Turkish",300,-12,"#9046CF"],["Pražský","Czech",900,0,"#0D0A07"],["Főváros","Hungarian",400,0,"#0D0A07"],["Crème","French",700,0,"#9046CF"],["Đakovo","Croatian",300,-12,"#0D0A07"],["Malmö","Swedish",900,0,"#0D0A07"]],
+        [["Çağdaş","Turkish",900,0,"#9046CF"],["Šiauliai","Lithuanian",400,0,"#0D0A07"],["Hjørring","Danish",700,-12,"#0D0A07"],["Örebro","Swedish",300,0,"#0D0A07"],["Český","Czech",900,0,"#9046CF"],["Naïve","French",500,-12,"#0D0A07"],["Üsküdar","Turkish",800,0,"#0D0A07"]],
+        [["Åland","Nordic",400,0,"#0D0A07"],["Brøndby","Danish",700,-12,"#9046CF"],["Toruń","Polish",900,0,"#0D0A07"],["Plzeň","Czech",300,-12,"#0D0A07"],["İskele","Turkish",800,0,"#0D0A07"],["Málaga","Spanish",600,0,"#9046CF"],["Lüneburg","German",500,0,"#0D0A07"]],
+        [["Şəhər","Azerbaijani",600,0,"#0D0A07"],["Cēsis","Latvian",300,-12,"#0D0A07"],["Göttingen","German",900,0,"#9046CF"],["Tábor","Czech",400,0,"#0D0A07"],["Pärnu","Estonian",800,-12,"#0D0A07"],["Çanakkale","Turkish",500,0,"#0D0A07"],["Zadar","Croatian",700,0,"#0D0A07"]],
+      ],
+    },
+  ];
+
+  // =========================================================================
+  // HORIZONTAL SLIDE ENGINE (SCROLL-SNAP + BUTTONS + WHEEL + KEYBOARD + A11Y)
+  // =========================================================================
+  const deck = document.getElementById("deck");
+  const track = document.getElementById("track");
+  const slides = [...track.querySelectorAll(".slide")];
+  const navEl = document.getElementById("slideNav");
+  const counterEl = document.getElementById("slideCounter");
+  const progressFill = document.getElementById("progressFill");
+  const statusEl = document.getElementById("slideStatus");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  let lang = "en";
+  let currentIdx = 0;
+  let lastSettledIdx = 0;
+  let pendingIdx = null;
+  let rafPending = false;
+  let scrollDebounce = null;
+  let wheelLock = false;
+
+  // Build top HUD slide markers
+  const navButtons = slides.map((sl, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hud-tab sq-pill";
+    b.dataset.index = String(i);
+    b.textContent = `0${i + 1} ${sl.dataset.titleTr}`;
+    b.addEventListener("click", () => goToSlide(i));
+    navEl.appendChild(b);
+    return b;
+  });
+
+  function syncUi(idx) {
+    currentIdx = idx;
+    const sl = slides[idx];
+    deck.dataset.hud = sl.dataset.hud || "dark";
+    counterEl.textContent = `0${idx + 1} / 0${slides.length}`;
+    progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    navButtons.forEach((b, i) => {
+      if (i === idx) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+  }
+
+  function nearestSlideIndex() {
+    const trackRect = track.getBoundingClientRect();
+    const center = trackRect.left + trackRect.width / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    slides.forEach((sl, i) => {
+      const r = sl.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  }
+
+  function goToSlide(idx) {
+    const wrapped = (idx + slides.length) % slides.length;
+    pendingIdx = wrapped;
+    syncUi(wrapped);
+    const target = slides[wrapped];
+    const delta = target.offsetLeft - track.scrollLeft;
+    track.scrollBy({ left: delta, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  prevBtn.addEventListener("click", () => {
+    const base = pendingIdx !== null ? pendingIdx : nearestSlideIndex();
+    goToSlide(base - 1);
+  });
+  nextBtn.addEventListener("click", () => {
+    const base = pendingIdx !== null ? pendingIdx : nearestSlideIndex();
+    goToSlide(base + 1);
+  });
+  document.getElementById("brandHome").addEventListener("click", () => goToSlide(0));
+
+  function onSettled() {
+    const idx = nearestSlideIndex();
+    pendingIdx = null;
+    syncUi(idx);
+    if (idx !== lastSettledIdx) {
+      lastSettledIdx = idx;
+      const title = lang === "tr" ? slides[idx].dataset.titleTr : slides[idx].dataset.titleEn;
+      statusEl.textContent = lang === "tr"
+        ? `Slayt ${idx + 1} / ${slides.length}: ${title}`
+        : `Slide ${idx + 1} of ${slides.length}: ${title}`;
+    }
+  }
+
+  if ("onscrollend" in window) {
+    track.addEventListener("scrollend", onSettled);
+  }
+  if ("onscrollsnapchange" in HTMLElement.prototype) {
+    track.addEventListener("scrollsnapchange", (e) => {
+      const idx = slides.indexOf(e.snapTargetInline);
+      if (idx >= 0) syncUi(idx);
+    });
+  }
+  track.addEventListener("scroll", () => {
+    if (pendingIdx === null && !rafPending) {
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        const idx = nearestSlideIndex();
+        if (idx !== currentIdx) syncUi(idx);
+      });
+    }
+    if (!("onscrollend" in window)) {
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(onSettled, 130);
+    }
+  }, { passive: true });
+
+  // Vertical mouse wheel -> clean horizontal slide navigation (unless inside scrollable child)
+  track.addEventListener("wheel", (e) => {
+    if (e.target.closest(".s6-cells, .s4-stage")) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && Math.abs(e.deltaY) > 12) {
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      goToSlide(currentIdx + (e.deltaY > 0 ? 1 : -1));
+      setTimeout(() => { wheelLock = false; }, 380);
+    }
+  }, { passive: false });
+
+  // Keyboard navigation (preserves native typing inside inputs/contenteditable & modal dialog)
+  const lightbox = document.getElementById("lightbox");
+  window.addEventListener("keydown", (e) => {
+    if (lightbox.open) return;
+    const t = e.target;
+    if (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); goToSlide((pendingIdx ?? currentIdx) + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goToSlide((pendingIdx ?? currentIdx) - 1); }
+    else if (e.key === "Home") { e.preventDefault(); goToSlide(0); }
+    else if (e.key === "End") { e.preventDefault(); goToSlide(slides.length - 1); }
+  });
+
+  // Language switcher (TR | EN)
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === next));
+    });
+    document.querySelectorAll("[data-tr][data-en]").forEach((el) => {
+      el.textContent = el.dataset[next];
+    });
+    navButtons.forEach((b, i) => {
+      const t = next === "tr" ? slides[i].dataset.titleTr : slides[i].dataset.titleEn;
+      b.textContent = `0${i + 1} ${t}`;
+    });
+    prevBtn.setAttribute("aria-label", next === "tr" ? "Önceki slayt" : "Previous slide");
+    nextBtn.setAttribute("aria-label", next === "tr" ? "Sonraki slayt" : "Next slide");
+    renderGallery();
+  }
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.addEventListener("click", () => applyLang(b.dataset.lang));
+  });
+
+  // =========================================================================
+  // SLIDE 01 INTERACTIVITY (COVER WEIGHT LADDER & SLANT TOGGLE)
+  // =========================================================================
+  const s1TopWord = document.getElementById("s1TopWord");
+  const s1MidWord = document.getElementById("s1MidWord");
+  const s1SlantBtn = document.getElementById("s1SlantToggle");
+  let s1Slant = -12;
+
+  document.querySelectorAll(".s1-wbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const w = Number(btn.dataset.w);
+      document.querySelectorAll(".s1-wbtn").forEach((x) => x.classList.toggle("active", x === btn));
+      s1TopWord.style.fontVariationSettings = `"wght" ${w}`;
+    });
+  });
+
+  s1SlantBtn.addEventListener("click", () => {
+    s1Slant = s1Slant === -12 ? 0 : -12;
+    const isItal = s1Slant === -12;
+    s1SlantBtn.textContent = isItal ? "−12°" : "0°";
+    s1SlantBtn.style.fontVariationSettings = `"wght" 200`;
+    s1SlantBtn.style.fontStyle = isItal ? "italic" : "normal";
+    s1MidWord.style.fontVariationSettings = `"wght" 900`;
+    s1MidWord.style.fontStyle = isItal ? "italic" : "normal";
+  });
+
+  // =========================================================================
+  // SLIDE 02 — LIVE 8-WEIGHT DUAL-AXIS SPLIT
+  // =========================================================================
+  const WEIGHTS = [
+    [200, "ExtraLight"], [300, "Light"], [400, "Regular"], [500, "Medium"],
+    [600, "SemiBold"], [700, "Bold"], [800, "ExtraBold"], [900, "Black"],
+  ];
+  const s2Rows = document.getElementById("s2Rows");
+  const s2WordInput = document.getElementById("s2WordInput");
+  const s2Ss01Btn = document.getElementById("s2Ss01");
+  let s2Ss01 = false;
+
+  function renderS2(word) {
+    const clean = word.trim() || "Typografie";
+    const feat = s2Ss01 ? '"ss01" 1' : '"ss01" 0';
+    s2Rows.innerHTML = WEIGHTS.map(([w, name], idx) => `
+      <div class="s2-row">
+        <div class="s2-meta">
+          <span class="vf tnum" style="font-size:15px; color:var(--amethyst); font-variation-settings:'wght' 800,'slnt' 0">${w}</span>
+          <span class="vf" style="font-size:11px; color:rgba(13,10,7,0.62)">${name}</span>
+        </div>
+        <div class="vf s2-word-l" style="font-variation-settings:'wght' ${w}; font-style:normal; font-feature-settings:${feat}">${clean}</div>
+        <div class="vf s2-word-r" style="margin-left:calc(${7 - idx} * 1.15vw); font-variation-settings:'wght' ${w}; font-style:italic; font-feature-settings:${feat}">${clean}</div>
+      </div>
+    `).join("");
+  }
+  renderS2("Typografie");
+  s2WordInput.addEventListener("input", () => renderS2(s2WordInput.value));
+  document.querySelectorAll("[data-s2]").forEach((b) => {
+    b.addEventListener("click", () => {
+      s2WordInput.value = b.dataset.s2;
+      renderS2(b.dataset.s2);
+    });
+  });
+  s2Ss01Btn.addEventListener("click", () => {
+    s2Ss01 = !s2Ss01;
+    s2Ss01Btn.setAttribute("aria-pressed", String(s2Ss01));
+    renderS2(s2WordInput.value);
+  });
+
+  // =========================================================================
+  // SLIDE 03 — INTERACTIVE OPENTYPE LAB
+  // =========================================================================
+  function wireOtToggle(btnId, onChange, label) {
+    const btn = document.getElementById(btnId);
+    let state = true;
+    btn.addEventListener("click", () => {
+      state = !state;
+      btn.setAttribute("aria-pressed", String(state));
+      btn.textContent = `${label} · ${state ? "ON" : "OFF"}`;
+      onChange(state);
+    });
+  }
+
+  wireOtToggle("otSs01Btn", (on) => {
+    const f = on ? '"ss01" 1' : '"ss01" 0';
+    const w = document.getElementById("otSs01Word");
+    const c = document.getElementById("otSs01Chars");
+    w.style.fontFeatureSettings = f;
+    c.style.fontFeatureSettings = f;
+    w.style.color = on ? "var(--amethyst-hi)" : "var(--paper)";
+  }, "SS01");
+
+  wireOtToggle("otSs02Btn", (on) => {
+    const f = on ? '"ss02" 1' : '"ss02" 0';
+    document.getElementById("otAmpLight").style.fontFeatureSettings = f;
+    document.getElementById("otAmpBlack").style.fontFeatureSettings = f;
+  }, "SS02");
+
+  wireOtToggle("otTnumBtn", (on) => {
+    const f = on ? '"tnum" 1' : '"pnum" 1, "tnum" 0';
+    document.querySelectorAll(".s3-ledger-num").forEach((el) => {
+      el.style.fontFeatureSettings = f;
+    });
+  }, "TNUM");
+
+  wireOtToggle("otLigaBtn", (on) => {
+    document.getElementById("otLigaStage").style.fontFeatureSettings = on ? '"liga" 1' : '"liga" 0';
+  }, "LIGA");
+
+  // =========================================================================
+  // SLIDE 04 — LIVE TYPE TESTER
+  // =========================================================================
+  const s4Wrap = document.getElementById("s4Wrap");
+  const s4Editor = document.getElementById("s4Editor");
+  const s4Wght = document.getElementById("s4Wght");
+  const s4Slnt = document.getElementById("s4Slnt");
+  const s4Size = document.getElementById("s4Size");
+  const s4Feats = { ss01: false, ss02: false, tnum: true, liga: true };
+
+  function syncS4() {
+    document.getElementById("s4WghtVal").textContent = s4Wght.value;
+    document.getElementById("s4SlntVal").textContent = `${s4Slnt.value}°`;
+    document.getElementById("s4SizeVal").textContent = `${s4Size.value}px`;
+    s4Editor.style.fontVariationSettings = `"wght" ${s4Wght.value}`;
+    s4Editor.style.fontStyle = Number(s4Slnt.value) < 0 ? "italic" : "normal";
+    s4Editor.style.fontSize = `${s4Size.value}px`;
+    s4Editor.style.fontFeatureSettings = Object.entries(s4Feats)
+      .map(([k, v]) => `"${k}" ${v ? 1 : 0}`).join(", ");
+  }
+  [s4Wght, s4Slnt, s4Size].forEach((i) => i.addEventListener("input", syncS4));
+
+  document.querySelectorAll("[data-feat]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const k = b.dataset.feat;
+      s4Feats[k] = !s4Feats[k];
+      b.setAttribute("aria-pressed", String(s4Feats[k]));
+      syncS4();
+    });
+  });
+
+  document.querySelectorAll("[data-surf]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const s = b.dataset.surf;
+      s4Wrap.dataset.surface = s;
+      slides[3].dataset.hud = s === "paper" ? "light" : "dark";
+      if (currentIdx === 3) deck.dataset.hud = slides[3].dataset.hud;
+      document.querySelectorAll("[data-surf]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    });
+  });
+
+  document.querySelectorAll("[data-sample]").forEach((b) => {
+    b.addEventListener("click", () => { s4Editor.textContent = b.dataset.sample; });
+  });
+  syncS4();
+
+  // =========================================================================
+  // SLIDE 05 — PAN-EUROPEAN & ISTANBUL LIVE DIACRITICS WALL
+  // =========================================================================
+  const s5Bands = document.getElementById("s5Bands");
+  const s5WordOut = document.getElementById("s5WordOut");
+  const s5LangOut = document.getElementById("s5LangOut");
+  const s5CharsOut = document.getElementById("s5CharsOut");
+
+  function extractDiacritics(word) {
+    const ext = [...word].filter((ch) => ch.codePointAt(0) > 127);
+    const uniq = [...new Set(ext)];
+    if (!uniq.length) return "Basic Latin";
+    return uniq.map((ch) => `${ch} (U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")})`).join("  ·  ");
+  }
+
+  WALL_BANDS.forEach((band) => {
+    const bandEl = document.createElement("div");
+    bandEl.className = "s5-band";
+    bandEl.style.background = band.bg;
+    band.rows.forEach((row, rIdx) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "s5-row";
+      if (rIdx > 0) rowEl.style.borderTop = `1px solid ${band.rule}`;
+      row.forEach(([word, region, w, s, c]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vf s5-word";
+        btn.textContent = word;
+        btn.style.color = c;
+        btn.style.fontVariationSettings = `"wght" ${w}`;
+        btn.style.fontStyle = s < 0 ? "italic" : "normal";
+        const inspect = () => {
+          document.querySelectorAll(".s5-word.active").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          s5WordOut.textContent = word;
+          s5LangOut.textContent = `${region.toUpperCase()} · WGHT ${w} · SLNT ${s}°`;
+          s5CharsOut.textContent = extractDiacritics(word);
+        };
+        btn.addEventListener("mouseenter", inspect);
+        btn.addEventListener("click", inspect);
+        rowEl.appendChild(btn);
+      });
+      bandEl.appendChild(rowEl);
+    });
+    s5Bands.appendChild(bandEl);
+  });
+
+  // =========================================================================
+  // SLIDE 06 — COMPLETE GLYPH INSPECTOR
+  // =========================================================================
+  const CATS = [
+    { id: "all", tr: "Tümü", en: "All", fn: () => true },
+    { id: "upper", tr: "Büyük", en: "Upper", fn: (cp) => cp >= 65 && cp <= 90 },
+    { id: "lower", tr: "Küçük", en: "Lower", fn: (cp) => cp >= 97 && cp <= 122 },
+    { id: "ext", tr: "Genişletilmiş", en: "Extended", fn: (cp) => cp >= 0xC0 && cp <= 0x024F },
+    { id: "num", tr: "Rakamlar", en: "Figures", fn: (cp) => (cp >= 48 && cp <= 57) || (cp >= 0x2070 && cp <= 0x208F) || (cp >= 0xBC && cp <= 0xBE) },
+    { id: "curr", tr: "Para Birimi", en: "Currency", fn: (cp) => [0x24,0xA2,0xA3,0xA4,0xA5].includes(cp) || (cp >= 0x20A0 && cp <= 0x20CF) },
+    { id: "sym", tr: "Semboller", en: "Symbols", fn: (cp) => (cp >= 33 && cp <= 47) || (cp >= 58 && cp <= 64) || (cp >= 91 && cp <= 96) || (cp >= 123 && cp <= 126) || cp >= 0x2190 },
+  ];
+
+  const s6Cats = document.getElementById("s6Cats");
+  const s6Cells = document.getElementById("s6Cells");
+  const s6Big = document.getElementById("s6Big");
+  const s6Hex = document.getElementById("s6Hex");
+  const s6Name = document.getElementById("s6Name");
+  const s6Adv = document.getElementById("s6Adv");
+  const s6Count = document.getElementById("s6Count");
+  const s6Wght = document.getElementById("s6Wght");
+  const s6SlntBtn = document.getElementById("s6SlntBtn");
+  const s6CopyBtn = document.getElementById("s6CopyBtn");
+
+  let activeCat = "all";
+  let s6Slnt = 0;
+  let activeGlyph = GLYPHS.find(([cp]) => cp === 0x011E) || GLYPHS[0];
+
+  function updateGlyphStyle() {
+    const v = `"wght" ${s6Wght.value}`;
+    const st = s6Slnt < 0 ? "italic" : "normal";
+    s6Cells.style.fontVariationSettings = v;
+    s6Cells.style.fontStyle = st;
+    s6Big.style.fontVariationSettings = v;
+    s6Big.style.fontStyle = st;
+  }
+
+  function selectGlyph(item, cellEl) {
+    activeGlyph = item;
+    const [cp, name, adv] = item;
+    s6Big.textContent = String.fromCodePoint(cp);
+    s6Hex.textContent = `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`;
+    s6Name.textContent = name;
+    s6Adv.textContent = `${adv} u`;
+    s6Cells.querySelectorAll(".g-cell.active").forEach((x) => x.classList.remove("active"));
+    if (cellEl) cellEl.classList.add("active");
+  }
+
+  function renderGlyphGrid() {
+    const cat = CATS.find((c) => c.id === activeCat) || CATS[0];
+    const list = GLYPHS.filter(([cp]) => cat.fn(cp));
+    s6Count.textContent = `${list.length} / ${GLYPHS.length}`;
+    s6Cells.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    list.forEach((item) => {
+      const [cp, name] = item;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "vf g-cell";
+      b.textContent = String.fromCodePoint(cp);
+      b.title = `${name} (U+${cp.toString(16).toUpperCase().padStart(4, "0")})`;
+      if (activeGlyph && activeGlyph[0] === cp) b.classList.add("active");
+      b.addEventListener("click", () => selectGlyph(item, b));
+      frag.appendChild(b);
+    });
+    s6Cells.appendChild(frag);
+  }
+
+  CATS.forEach((c) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip chip-dark sq-pill";
+    b.dataset.tr = c.tr;
+    b.dataset.en = c.en;
+    b.textContent = c.tr;
+    b.setAttribute("aria-pressed", String(c.id === activeCat));
+    b.addEventListener("click", () => {
+      activeCat = c.id;
+      s6Cats.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderGlyphGrid();
+    });
+    s6Cats.appendChild(b);
+  });
+
+  s6Wght.addEventListener("input", updateGlyphStyle);
+  s6SlntBtn.addEventListener("click", () => {
+    s6Slnt = s6Slnt === 0 ? -12 : 0;
+    s6SlntBtn.setAttribute("aria-pressed", String(s6Slnt === -12));
+    updateGlyphStyle();
+  });
+  s6CopyBtn.addEventListener("click", async () => {
+    const ch = String.fromCodePoint(activeGlyph[0]);
+    try { await navigator.clipboard.writeText(ch); } catch {}
+    const prev = s6CopyBtn.textContent;
+    s6CopyBtn.textContent = lang === "tr" ? `KOPYALANDI: ${ch}` : `COPIED: ${ch}`;
+    setTimeout(() => { s6CopyBtn.textContent = prev; }, 1200);
+  });
+
+  selectGlyph(activeGlyph);
+  renderGlyphGrid();
+  updateGlyphStyle();
+
+  // =========================================================================
+  // SLIDE 07 — 6-PLATE GALLERY + NATIVE closedby="any" LIGHTBOX
+  // =========================================================================
+  const s7Gallery = document.getElementById("s7Gallery");
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+  let lbIndex = 0;
+
+  function showLightbox(i) {
+    lbIndex = (i + PLATES.length) % PLATES.length;
+    const p = PLATES[lbIndex];
+    lbImg.src = p.src;
+    lbImg.alt = p[lang];
+    lbTitle.textContent = `${p.num} · ${p[lang]}`;
+    if (!lightbox.open) lightbox.showModal();
+  }
+
+  function renderGallery() {
+    s7Gallery.innerHTML = "";
+    PLATES.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "plate-card";
+      btn.innerHTML = `<img src="${p.src}" alt="${p[lang]}" loading="lazy"/><span class="plate-cap tnum"><span>${p.num} · ${p[lang]}</span><span style="color:var(--amethyst-hi)">1800×1125</span></span>`;
+      btn.addEventListener("click", () => showLightbox(idx));
+      s7Gallery.appendChild(btn);
+    });
+  }
+  renderGallery();
+
+  document.getElementById("lbPrev").addEventListener("click", () => showLightbox(lbIndex - 1));
+  document.getElementById("lbNext").addEventListener("click", () => showLightbox(lbIndex + 1));
+  document.getElementById("lbClose").addEventListener("click", () => lightbox.close());
+
+  // Safari fallback for closedby="any" light-dismiss
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target !== lightbox) return;
+      const r = lightbox.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        lightbox.close();
+      }
+    });
+  }
+
+  // Initial silent sync + apply default English UI
+  applyLang("en");
+  syncUi(0);
+</script>
+</body>
+</html>

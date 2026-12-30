@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cedillacomb" format="2">
+  <unicode hex="0327"/>
+  <anchor x="-54.84" y="0" name="_bottom"/>
+  <outline>
+    <contour>
+      <point x="-80.71" y="10.0" type="line"/>
+      <point x="-99.84" y="-80.0" type="line"/>
+      <point x="-71.84" y="-80.0" type="line"/>
+      <point x="-56.73" y="-80.0"/>
+      <point x="-49.29" y="-96.23"/>
+      <point x="-54.13" y="-119.0" type="curve"/>
+      <point x="-59.92" y="-146.23"/>
+      <point x="-70.34" y="-158.0"/>
+      <point x="-88.42" y="-158.0" type="curve"/>
+      <point x="-125.52" y="-158.0"/>
+      <point x="-135.07" y="-146.0"/>
+      <point x="-143.45" y="-144.0" type="curve"/>
+      <point x="-155.35" y="-200.0" type="line"/>
+      <point x="-149.01" y="-204.5"/>
+      <point x="-141.28" y="-210.0"/>
+      <point x="-99.48" y="-210.0" type="curve"/>
+      <point x="-35.21" y="-210.0"/>
+      <point x="-13.3" y="-190.35"/>
+      <point x="1.87" y="-119.0" type="curve"/>
+      <point x="12.3" y="-69.9"/>
+      <point x="0.16" y="-37.57"/>
+      <point x="-33.32" y="-30.47" type="curve"/>
+      <point x="-24.71" y="10.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

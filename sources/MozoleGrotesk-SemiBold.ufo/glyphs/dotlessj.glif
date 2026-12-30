@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotlessj" format="2">
+  <advance width="288"/>
+  <unicode hex="0237"/>
+  <anchor x="166" y="530" name="top"/>
+  <anchor x="166" y="0.0" name="bottom"/>
+  <anchor x="174.0" y="0.0" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="230" y="516" type="line"/>
+      <point x="114" y="516" type="line"/>
+      <point x="114" y="-50" type="line"/>
+      <point x="114" y="-111.62"/>
+      <point x="76" y="-129"/>
+      <point x="14" y="-129" type="curve"/>
+      <point x="14" y="-219" type="line"/>
+      <point x="21.05" y="-219.28"/>
+      <point x="28" y="-219.39"/>
+      <point x="34.83" y="-219.32" type="curve" smooth="yes"/>
+      <point x="78.66" y="-218.87"/>
+      <point x="117.68" y="-211.02"/>
+      <point x="149.09" y="-194.05" type="curve"/>
+      <point x="199.23" y="-166.95"/>
+      <point x="230" y="-116.6"/>
+      <point x="230" y="-36" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

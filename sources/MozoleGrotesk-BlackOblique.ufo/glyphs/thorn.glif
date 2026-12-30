@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="thorn" format="2">
+  <advance width="619"/>
+  <unicode hex="00FE"/>
+  <outline>
+    <contour>
+      <point x="-51.9" y="-212" type="line"/>
+      <point x="132.1" y="-212" type="line"/>
+      <point x="228.2" y="240.0" type="line"/>
+      <point x="44.2" y="240.0" type="line"/>
+    </contour>
+    <component base="b"/>
+  </outline>
+</glyph>

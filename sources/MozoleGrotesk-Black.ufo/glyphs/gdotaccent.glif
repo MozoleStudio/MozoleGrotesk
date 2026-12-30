@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gdotaccent" format="2">
+  <advance width="616"/>
+  <unicode hex="0121"/>
+  <anchor x="284.0" y="712.0" name="top"/>
+  <outline>
+    <component base="g"/>
+    <component base="dotaccentcomb" xOffset="284.0" yOffset="-190"/>
+  </outline>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lslash" format="2">
+  <advance width="343.7"/>
+  <unicode hex="0142"/>
+  <anchor x="173.8" y="744" name="top"/>
+  <anchor x="173.8" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="30" y="330.9" type="line"/>
+      <point x="57.7" y="278.9" type="line"/>
+      <point x="317.7" y="417.1" type="line"/>
+      <point x="290" y="469.1" type="line"/>
+    </contour>
+    <component base="l" xOffset="37.8"/>
+  </outline>
+</glyph>

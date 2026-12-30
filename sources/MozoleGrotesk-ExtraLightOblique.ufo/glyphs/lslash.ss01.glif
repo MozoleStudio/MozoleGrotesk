@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lslash.ss01" format="2">
+  <advance width="273"/>
+  <anchor x="239.5" y="744" name="top"/>
+  <anchor x="81.36" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="30.57" y="332.2" type="line"/>
+      <point x="40.91" y="299.9" type="line"/>
+      <point x="283.54" y="415.8" type="line"/>
+      <point x="273.21" y="448.1" type="line"/>
+    </contour>
+    <component base="l.ss01" xOffset="36.9"/>
+  </outline>
+</glyph>

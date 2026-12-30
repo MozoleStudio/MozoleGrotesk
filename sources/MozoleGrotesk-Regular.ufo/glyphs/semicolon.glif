@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semicolon" format="2">
+  <advance width="191.0"/>
+  <unicode hex="003B"/>
+  <outline>
+    <contour>
+      <point x="101.5" y="96.0" type="curve"/>
+      <point x="63.91" y="96.0"/>
+      <point x="53.5" y="85.59"/>
+      <point x="53.5" y="48.0" type="curve"/>
+      <point x="53.5" y="10.41"/>
+      <point x="63.91" y="0.0"/>
+      <point x="104.38" y="0.0" type="curve"/>
+      <point x="104.38" y="-48.96"/>
+      <point x="86.64" y="-71.4"/>
+      <point x="77.5" y="-102.0" type="curve"/>
+      <point x="117.5" y="-92.0" type="line"/>
+      <point x="130.94" y="-58.4"/>
+      <point x="149.5" y="-24.37"/>
+      <point x="149.5" y="48.0" type="curve"/>
+      <point x="149.5" y="85.59"/>
+      <point x="139.09" y="96.0"/>
+    </contour>
+    <contour>
+      <point x="98.5" y="392.0" type="curve"/>
+      <point x="136.09" y="392.0"/>
+      <point x="146.5" y="402.41"/>
+      <point x="146.5" y="440.0" type="curve"/>
+      <point x="146.5" y="477.59"/>
+      <point x="136.09" y="488.0"/>
+      <point x="98.5" y="488.0" type="curve"/>
+      <point x="60.91" y="488.0"/>
+      <point x="50.5" y="477.59"/>
+      <point x="50.5" y="440.0" type="curve"/>
+      <point x="50.5" y="402.41"/>
+      <point x="60.91" y="392.0"/>
+    </contour>
+  </outline>
+</glyph>

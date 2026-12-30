@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="nacute.ss01" format="2">
+  <advance width="559"/>
+  <anchor x="228.16" y="0" name="bottom"/>
+  <anchor x="366.65" y="708.0" name="top"/>
+  <outline>
+    <component base="n.ss01"/>
+    <component base="acutecomb" xOffset="221.76" yOffset="-194.0"/>
+  </outline>
+</glyph>
